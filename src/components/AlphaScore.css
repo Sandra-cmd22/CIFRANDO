@@ -1,0 +1,28 @@
+.alpha-score {
+  margin-top: 2.5rem;
+}
+
+.alpha-score h2 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.layout-root--desktop .alpha-score h2 {
+  font-size: 1.85rem;
+  font-weight: 650;
+}
+
+.alpha-score__host {
+  background: #f6f5f2;
+  color: #111;
+  border-radius: 12px;
+  min-height: 160px;
+  overflow: auto;
+}
+
+.alpha-score__error {
+  color: #fca5a5;
+  font-size: 0.85rem;
+}
