@@ -7,12 +7,14 @@ import './SiteHeader.css'
 export function Layout() {
   const { pathname } = useLocation()
   const isDesktop = useIsDesktop()
-  const hideBottomNav = pathname.startsWith('/cifra/')
-  const showMobileNav = !isDesktop && !hideBottomNav
+  const onChordPage = pathname.startsWith('/cifra/')
+  const showMobileNav = !isDesktop && !onChordPage
 
   return (
     <div
-      className={`layout-root${isDesktop ? ' layout-root--desktop' : ' layout-root--mobile'}`}
+      className={`layout-root${isDesktop ? ' layout-root--desktop' : ' layout-root--mobile'}${
+        onChordPage ? ' layout-root--chord' : ''
+      }`}
     >
       {isDesktop && <SiteHeader />}
       <main className="app-shell">

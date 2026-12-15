@@ -1,4 +1,14 @@
-import { ALargeSmall, AudioLines, Grip, Guitar, ListMusic, Piano } from 'lucide-react'
+import {
+  ALargeSmall,
+  AudioLines,
+  ChevronDown,
+  Columns2,
+  Grip,
+  Guitar,
+  ListMusic,
+  Piano,
+  Square,
+} from 'lucide-react'
 import type { Instrument } from './ChordDiagram'
 import './ChordTools.css'
 
@@ -19,6 +29,10 @@ export function ChordTools({
   canDecreaseCapo,
   canIncreaseCapo,
   onCapo,
+  showTextColumns = true,
+  textColumns,
+  onTextColumns,
+  onRequestHide,
 }: {
   instrument: Instrument
   onInstrument: (instrument: Instrument) => void
@@ -34,9 +48,26 @@ export function ChordTools({
   canDecreaseCapo: boolean
   canIncreaseCapo: boolean
   onCapo: (direction: -1 | 1) => void
+  showTextColumns?: boolean
+  textColumns: 1 | 2
+  onTextColumns: (cols: 1 | 2) => void
+  onRequestHide?: () => void
 }) {
   return (
       <div className="tools">
+        {onRequestHide && (
+          <div className="tools__head">
+            <span className="tools__head-title">Opções</span>
+            <button
+              type="button"
+              className="tools__hide"
+              aria-label="Esconder opções"
+              onClick={onRequestHide}
+            >
+              <ChevronDown size={18} strokeWidth={1.75} />
+            </button>
+          </div>
+        )}
         <div className="tools__row">
           <span className="tools__label">
             <ALargeSmall size={16} strokeWidth={1.75} />
@@ -64,7 +95,7 @@ export function ChordTools({
         <div className="tools__row">
           <span className="tools__label">
             <Grip size={16} strokeWidth={1.75} />
-            Capotraste
+            Capo
           </span>
           <span className="tools__stepper">
             <StepButton label="Diminuir capotraste" disabled={!canDecreaseCapo} onClick={() => onCapo(-1)} kind="minus" />
@@ -101,6 +132,37 @@ export function ChordTools({
             </button>
           </div>
         </div>
+
+        {showTextColumns && (
+          <div className="tools__block">
+            <span className="tools__label">
+              <Columns2 size={16} strokeWidth={1.75} />
+              Colunas
+            </span>
+            <div className="tools__choices" role="tablist" aria-label="Colunas da cifra">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={textColumns === 1}
+                className={textColumns === 1 ? 'active' : ''}
+                onClick={() => onTextColumns(1)}
+              >
+                <Square size={15} strokeWidth={1.75} />
+                1 col.
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={textColumns === 2}
+                className={textColumns === 2 ? 'active' : ''}
+                onClick={() => onTextColumns(2)}
+              >
+                <Columns2 size={15} strokeWidth={1.75} />
+                2 col.
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className="tools__block">
           <span className="tools__label">

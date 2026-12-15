@@ -1,38 +1,137 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Search as SearchIcon } from 'lucide-react'
-import { searchAll } from '../services/search'
+import { Music2, Search as SearchIcon } from 'lucide-react'
+import { useCover } from '../hooks/useCover'
+import {
+  getCategoryLabel,
+  isBancoCategoryId,
+  searchAll,
+  searchByCategory,
+} from '../services/search'
 import { getRecent } from '../lib/recent'
+import { getSaved } from '../lib/saved'
 import { songPath } from '../lib/routes'
+import type { SearchHit } from '../types'
 import './Search.css'
+
+function hitSubtitle(hit: SearchHit) {
+  return `Música · ${hit.artist}`
+}
+
+function thumbHue(seed: string) {
+  let n = 0
+  for (let i = 0; i < seed.length; i += 1) n = (n + seed.charCodeAt(i) * (i + 1)) % 360
+  return n
+}
+
+function SearchRow({ hit }: { hit: SearchHit }) {
+  const cover = useCover(hit.artist, hit.title)
+  const hue = thumbHue(hit.artist)
+
+  return (
+    <li className="search__row">
+      <Link to={songPath(hit)} className="search__hit">
+        <span className="search__thumb" aria-hidden>
+          {cover ? (
+            <img src={cover} alt="" className="search__thumb-img" />
+          ) : (
+            <span
+              className="search__thumb-fallback"
+              style={{
+                background: `linear-gradient(145deg, hsl(${hue} 35% 28%), hsl(${hue} 40% 18%))`,
+              }}
+            >
+              <Music2 size={22} strokeWidth={1.5} color="#e5e5e5" />
+            </span>
+          )}
+        </span>
+        <span className="search__hit-text">
+          <strong className="search__hit-title">{hit.title}</strong>
+          <span className="search__hit-sub">{hitSubtitle(hit)}</span>
+        </span>
+      </Link>
+    </li>
+  )
+}
+
+function RecentRow({ song }: { song: { artist: string; title: string } }) {
+  const cover = useCover(song.artist, song.title)
+  const hue = thumbHue(song.artist)
+
+  return (
+    <li className="search__row">
+      <Link to={songPath(song)} className="search__hit">
+        <span className="search__thumb" aria-hidden>
+          {cover ? (
+            <img src={cover} alt="" className="search__thumb-img" />
+          ) : (
+            <span
+              className="search__thumb-fallback"
+              style={{
+                background: `linear-gradient(145deg, hsl(${hue} 35% 28%), hsl(${hue} 40% 18%))`,
+              }}
+            >
+              <Music2 size={22} strokeWidth={1.5} color="#e5e5e5" />
+            </span>
+          )}
+        </span>
+        <span className="search__hit-text">
+          <strong className="search__hit-title">{song.title}</strong>
+          <span className="search__hit-sub">Música · {song.artist}</span>
+        </span>
+      </Link>
+    </li>
+  )
+}
 
 export function Search() {
   const [params, setParams] = useSearchParams()
   const initialQ = params.get('q') ?? ''
+  const initialCat = params.get('cat') ?? ''
   const [query, setQuery] = useState(initialQ)
-  const [results, setResults] = useState<Awaited<ReturnType<typeof searchAll>>>([])
+  const [results, setResults] = useState<SearchHit[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [showRecent, setShowRecent] = useState(params.get('recent') === '1')
-  const recent = getRecent()
+  const [showSaved, setShowSaved] = useState(params.get('salvas') === '1')
+  const [categoryTitle, setCategoryTitle] = useState<string | null>(() =>
+    isBancoCategoryId(initialCat) ? getCategoryLabel(initialCat) ?? null : null,
+  )
+  const [recent, setRecent] = useState(getRecent)
+  const [saved, setSaved] = useState(getSaved)
+
+  useEffect(() => {
+    const refresh = () => {
+      setRecent(getRecent())
+      setSaved(getSaved())
+    }
+    refresh()
+    window.addEventListener('cifrando:history', refresh)
+    window.addEventListener('cifrando:saved', refresh)
+    return () => {
+      window.removeEventListener('cifrando:history', refresh)
+      window.removeEventListener('cifrando:saved', refresh)
+    }
+  }, [])
 
   const runSearch = useCallback(async (q: string) => {
     const trimmed = q.trim()
     if (trimmed.length < 2) {
       setResults([])
       setError(null)
+      setCategoryTitle(null)
       return
     }
     setLoading(true)
     setError(null)
     setShowRecent(false)
+    setShowSaved(false)
+    setCategoryTitle(null)
     try {
       const merged = await searchAll(trimmed)
       setResults(merged)
       if (!merged.length) {
-        setError(
-          'Nenhum resultado. Tente "Artista Nome da música" ou um trecho da letra.',
-        )
+        setError('Nenhuma cifra no seu banco para essa busca.')
       }
     } catch {
       setError('Falha na busca. Verifique sua conexão.')
@@ -41,18 +140,62 @@ export function Search() {
     }
   }, [])
 
-  useEffect(() => {
-    if (initialQ) runSearch(initialQ)
-  }, [initialQ, runSearch])
+  const runCategory = useCallback(async (catId: string) => {
+    if (!isBancoCategoryId(catId)) return
+    setLoading(true)
+    setError(null)
+    setShowRecent(false)
+    setShowSaved(false)
+    setQuery('')
+    setCategoryTitle(getCategoryLabel(catId) ?? null)
+    try {
+      const list = await searchByCategory(catId)
+      setResults(list)
+      if (!list.length) {
+        setError('Nenhuma cifra nesta categoria.')
+      }
+    } catch {
+      setError('Falha ao carregar a categoria.')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
 
   useEffect(() => {
-    const handler = () => setShowRecent(true)
-    window.addEventListener('cifrando:show-recent', handler)
-    return () => window.removeEventListener('cifrando:show-recent', handler)
-  }, [])
+    if (isBancoCategoryId(initialCat)) {
+      runCategory(initialCat)
+      return
+    }
+    if (initialQ) runSearch(initialQ)
+  }, [initialQ, initialCat, runSearch, runCategory])
+
+  useEffect(() => {
+    const viewingRecent = params.get('recent') === '1'
+    const viewingSaved = params.get('salvas') === '1'
+    if (viewingRecent) {
+      setShowRecent(true)
+      setShowSaved(false)
+      setLoading(false)
+      setError(null)
+      setResults([])
+      setCategoryTitle(null)
+      setQuery('')
+    }
+    if (viewingSaved) {
+      setShowSaved(true)
+      setShowRecent(false)
+      setLoading(false)
+      setError(null)
+      setResults([])
+      setCategoryTitle(null)
+      setQuery('')
+    }
+  }, [params])
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault()
+    setShowRecent(false)
+    setShowSaved(false)
     setParams(query.trim() ? { q: query.trim() } : {})
     runSearch(query)
   }
@@ -60,8 +203,18 @@ export function Search() {
   return (
     <div className="search page">
       <header className="search__header">
-        <h1>Buscar</h1>
-        <p className="search__sub">Artista, música ou trecho da letra</p>
+        <h1>
+          {categoryTitle ? categoryTitle : showSaved ? 'Favoritos' : showRecent ? 'Recentes' : 'Buscar'}
+        </h1>
+        <p className="search__sub">
+          {categoryTitle
+            ? `${results.length} cifras no seu banco`
+            : showSaved
+              ? 'Músicas que você favoritou'
+              : showRecent
+                ? 'Últimas que você abriu'
+                : 'Somente cifras do seu banco'}
+        </p>
       </header>
 
       <form className="search__form" onSubmit={onSubmit}>
@@ -70,7 +223,7 @@ export function Search() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Ex: Coldplay Viva La Vida"
+          placeholder="O que você quer tocar?"
           autoComplete="off"
           enterKeyHint="search"
         />
@@ -79,54 +232,45 @@ export function Search() {
         </button>
       </form>
 
-      {showRecent && recent.length > 0 && (
-        <section className="search__recent">
-          <h2>Recentes</h2>
-          <ul>
+      {showSaved && !categoryTitle && (
+        <section className="search__block">
+          {saved.length > 0 ? (
+            <ul className="search__list">
+              {saved.map((song) => (
+                <RecentRow key={`${song.artist}-${song.title}`} song={song} />
+              ))}
+            </ul>
+          ) : (
+            <p className="search__empty">
+              Nenhum favorito ainda. Toque no coração na música para favoritar.
+            </p>
+          )}
+        </section>
+      )}
+
+      {showRecent && recent.length > 0 && !categoryTitle && !showSaved && (
+        <section className="search__block">
+          <h2 className="search__block-title">Recentes</h2>
+          <ul className="search__list">
             {recent.map((song) => (
-              <li key={`${song.artist}-${song.title}`}>
-                <Link to={songPath(song)}>
-                  <strong>{song.title}</strong>
-                  <span>{song.artist}</span>
-                </Link>
-              </li>
+              <RecentRow key={`${song.artist}-${song.title}`} song={song} />
             ))}
           </ul>
         </section>
       )}
 
-      {loading && <div className="loader" role="status" aria-label="Buscando" />}
+      {loading && <div className="loader search__loader" role="status" aria-label="Buscando" />}
 
       {error && !loading && <p className="error-banner">{error}</p>}
 
       {!loading && results.length > 0 && (
-        <>
-          <ul className="search__results">
+        <section className="search__block">
+          <ul className="search__list">
             {results.map((hit) => (
-              <li key={hit.id}>
-                <Link to={songPath(hit)} className="search__hit">
-                  <div className="search__hit-text">
-                    <strong>{hit.title}</strong>
-                    <span>{hit.artist}</span>
-                  </div>
-                  <span className="search__hit-arrow" aria-hidden>
-                    →
-                  </span>
-                </Link>
-              </li>
+              <SearchRow key={hit.id} hit={hit} />
             ))}
           </ul>
-          <p className="search__credit">
-            Resultados via{' '}
-            <a href="https://www.vagalume.com.br" target="_blank" rel="noreferrer">
-              Vagalume
-            </a>{' '}
-            e{' '}
-            <a href="https://lyrics.ovh" target="_blank" rel="noreferrer">
-              Lyrics.ovh
-            </a>
-          </p>
-        </>
+        </section>
       )}
     </div>
   )

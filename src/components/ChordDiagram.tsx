@@ -5,19 +5,22 @@ export type Instrument = 'guitar' | 'piano'
 export function ChordDiagram({
   name,
   instrument = 'guitar',
+  large = false,
 }: {
   name: string
   instrument?: Instrument
+  large?: boolean
 }) {
-  if (instrument === 'piano') return <PianoDiagram name={name} />
-  return <GuitarDiagram name={name} />
+  const className = large ? 'diagram diagram--large' : 'diagram'
+  if (instrument === 'piano') return <PianoDiagram name={name} className={className} />
+  return <GuitarDiagram name={name} className={className} />
 }
 
-function GuitarDiagram({ name }: { name: string }) {
+function GuitarDiagram({ name, className = 'diagram' }: { name: string; className?: string }) {
   const shape = findGuitarChord(name)
   if (!shape) {
     return (
-      <div className="diagram">
+      <div className={className}>
         <strong>{name}</strong>
         <span className="diagram__empty">—</span>
       </div>
@@ -36,7 +39,7 @@ function GuitarDiagram({ name }: { name: string }) {
   const barreFret = shape.barre ?? barreAt(frets)
 
   return (
-    <div className="diagram">
+    <div className={className}>
       <strong>{name}</strong>
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Acorde ${name}`}>
         {start > 1 && (
@@ -137,13 +140,14 @@ function pitchClass(note: string) {
   return note.replace('Db', 'C#').replace('Eb', 'D#').replace('Gb', 'F#').replace('Ab', 'G#').replace('Bb', 'A#')
 }
 
-function PianoDiagram({ name }: { name: string }) {
+function PianoDiagram({ name, className = 'diagram' }: { name: string; className?: string }) {
   const notes = findPianoNotes(name)
   const active = new Set((notes ?? []).map(pitchClass))
+  const pianoClass = className.includes('diagram--piano') ? className : `${className} diagram--piano`
 
   if (!notes) {
     return (
-      <div className="diagram">
+      <div className={pianoClass}>
         <strong>{name}</strong>
         <span className="diagram__empty">—</span>
       </div>
@@ -156,7 +160,7 @@ function PianoDiagram({ name }: { name: string }) {
   const blackH = 46
 
   return (
-    <div className="diagram diagram--piano">
+    <div className={pianoClass}>
       <strong>{name}</strong>
       <svg
         className="piano"
@@ -191,18 +195,21 @@ function PianoDiagram({ name }: { name: string }) {
   )
 }
 
+const CHORD_IN_LINE =
+  /(?<![A-Za-z])([A-G][#b]?(?:maj|min|m|M|dim|aug|sus\d*|add\d*|maj\d*|min\d*|M\d*|º|°|ø|\+)?(?:\/[A-G][#b]?)?\d*)/gi
+
 export function uniqueChords(sections: { lines: { chords: string }[] }[]) {
   const seen = new Set<string>()
   const list: string[] = []
   for (const section of sections) {
     for (const line of section.lines) {
-      for (const raw of line.chords.split(/\s+/)) {
-        const name = raw.replace(/[()]/g, '').trim()
+      if (!line.chords) continue
+      for (const match of line.chords.matchAll(CHORD_IN_LINE)) {
+        const name = match[1].replace(/[()]/g, '').trim()
         if (!name || /^n\.?c\.?$/i.test(name)) continue
-        const key = name
-        if (seen.has(key)) continue
-        seen.add(key)
-        list.push(key)
+        if (seen.has(name)) continue
+        seen.add(name)
+        list.push(name)
       }
     }
   }

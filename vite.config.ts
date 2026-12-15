@@ -50,7 +50,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,svg,woff2}'],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        globPatterns: ['**/*.{js,css,html,ico,svg,woff2,json}'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/api\.lyrics\.ovh\/.*/i,

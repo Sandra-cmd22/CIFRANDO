@@ -1,22 +1,35 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ChevronDown, Heart, MoreHorizontal } from 'lucide-react'
+import { ChevronUp, Heart } from 'lucide-react'
 import { parseSongParams } from '../lib/routes'
 import { pushRecent } from '../lib/recent'
-import { generateChordChart, getCachedChart } from '../services/chords'
-import { fetchLyrics } from '../services/lyrics'
+import { isSaved, toggleSaved } from '../lib/saved'
+import { getCachedChart, loadBancoChart } from '../services/chords'
+import { CifraLine } from '../components/CifraLine'
 import { ChordDiagram, uniqueChords, type Instrument } from '../components/ChordDiagram'
 import { ChordTools } from '../components/ChordTools'
-import { capoLabel, transposeChord } from '../lib/transpose'
+import { capoLabel, transposeChord, transposeChordLine } from '../lib/transpose'
 import type { ChordChart, ChordSection } from '../types'
+import { useIsDesktop } from '../hooks/useMediaQuery'
 import './Chord.css'
 
-const FONT_STEPS = [
+const FONT_STEPS_DESKTOP = [
   { label: 'Pequena', size: '0.76rem' },
   { label: 'Média', size: '0.84rem' },
   { label: 'Grande', size: '0.98rem' },
   { label: 'Maior', size: '1.14rem' },
-]
+] as const
+
+const FONT_STEPS_MOBILE = [
+  { label: 'Pequena', size: '0.94rem' },
+  { label: 'Média', size: '1.08rem' },
+  { label: 'Grande', size: '1.22rem' },
+  { label: 'Maior', size: '1.38rem' },
+] as const
+
+function defaultFontStep(desktop: boolean) {
+  return desktop ? 1 : 2
+}
 
 type Mode = 'simple' | 'original'
 
@@ -28,11 +41,37 @@ export function Chord() {
   const [instrument, setInstrument] = useState<Instrument>('guitar')
   const [semitones, setSemitones] = useState(0)
   const [capo, setCapo] = useState(0)
-  const [fontStep, setFontStep] = useState(1)
+  const isDesktop = useIsDesktop()
+  const [fontStep, setFontStep] = useState(() =>
+    defaultFontStep(
+      typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches,
+    ),
+  )
   const [loading, setLoading] = useState(!chart)
   const [error, setError] = useState<string | null>(null)
-  const [liked, setLiked] = useState(false)
-  const contentRef = useRef<HTMLDivElement>(null)
+  const [liked, setLiked] = useState(() => isSaved(song))
+  const [textColumns, setTextColumns] = useState<1 | 2>(1)
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(true)
+  const [diagramModal, setDiagramModal] = useState<string | null>(null)
+
+  useEffect(() => {
+    const el = document.activeElement
+    if (el instanceof HTMLElement) el.blur()
+  }, [song.artist, song.title])
+
+  useEffect(() => {
+    setDiagramModal(null)
+    setLiked(isSaved(song))
+  }, [song.artist, song.title])
+
+  useEffect(() => {
+    if (!diagramModal) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDiagramModal(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [diagramModal])
 
   useEffect(() => {
     let cancelled = false
@@ -41,7 +80,7 @@ export function Chord() {
     setLoading(!cached)
     setError(null)
     setSemitones(0)
-    setFontStep(1)
+    setFontStep(defaultFontStep(isDesktop))
     setCapo(cached?.capo ?? 0)
 
     async function load() {
@@ -52,12 +91,13 @@ export function Chord() {
       setLoading(true)
       setError(null)
       try {
-        const lyrics = await fetchLyrics(song)
-        const generated = await generateChordChart(song, lyrics)
-        if (!cancelled) {
-          setChart(generated)
-          setCapo(generated.capo ?? 0)
+        const loaded = await loadBancoChart(song)
+        if (!cancelled && loaded) {
+          setChart(loaded)
+          setCapo(loaded.capo ?? 0)
           pushRecent(song)
+        } else if (!cancelled) {
+          setError('Esta música não está no seu banco de cifras.')
         }
       } catch (e) {
         if (!cancelled) {
@@ -71,7 +111,7 @@ export function Chord() {
     return () => {
       cancelled = true
     }
-  }, [song.artist, song.title])
+  }, [song.artist, song.title, isDesktop])
 
   const sections: ChordSection[] =
     chart && mode === 'simple' ? chart.simple : chart?.original ?? []
@@ -80,21 +120,47 @@ export function Chord() {
   const displaySections = transposeSections(sections, writtenShift)
   const chordsUsed = uniqueChords(displaySections)
   const keyName = chart?.key ? transposeChord(chart.key, writtenShift) : '—'
-  const font = FONT_STEPS[fontStep]
-
-  function scrollDown() {
-    contentRef.current?.scrollBy({ top: window.innerHeight * 0.6, behavior: 'smooth' })
-  }
+  const fontSteps = isDesktop ? FONT_STEPS_DESKTOP : FONT_STEPS_MOBILE
+  const font = fontSteps[fontStep]
 
   return (
     <div className="chord page chord--full">
+      <aside
+        className={`chord__side${
+          !isDesktop && !mobileToolsOpen ? ' chord__side--collapsed' : ''
+        }`}
+        aria-label="Ajustes da cifra"
+      >
+        <ChordTools
+          onRequestHide={!isDesktop ? () => setMobileToolsOpen(false) : undefined}
+          instrument={instrument}
+          onInstrument={setInstrument}
+          mode={mode}
+          onMode={setMode}
+          fontLabel={font.label}
+          canDecreaseFont={fontStep > 0}
+          canIncreaseFont={fontStep < fontSteps.length - 1}
+          onFont={(direction) => setFontStep((step) => step + direction)}
+          keyName={keyName}
+          onKey={(direction) => setSemitones((value) => value + direction)}
+          capoLabelText={capoLabel(capo)}
+          canDecreaseCapo={capo > 0}
+          canIncreaseCapo={capo < 12}
+          onCapo={(direction) => setCapo((value) => value + direction)}
+          showTextColumns={isDesktop}
+          textColumns={textColumns}
+          onTextColumns={setTextColumns}
+        />
+      </aside>
+
+      <div className="chord__main">
       <header className="chord__toolbar">
         <div className="chord__toolbar-actions">
           <button
             type="button"
             className={`chord__icon-btn${liked ? ' chord__icon-btn--liked' : ''}`}
-            onClick={() => setLiked((v) => !v)}
-            aria-label="Favoritar"
+            onClick={() => setLiked(toggleSaved(song))}
+            aria-label={liked ? 'Remover dos favoritos' : 'Salvar nos favoritos'}
           >
             <Heart
               size={17}
@@ -102,13 +168,8 @@ export function Chord() {
               fill={liked ? 'currentColor' : 'none'}
             />
           </button>
-          <button type="button" className="chord__icon-btn" aria-label="Mais opções">
-            <MoreHorizontal size={18} strokeWidth={1.75} />
-          </button>
         </div>
       </header>
-
-      <div className="chord__main">
       <div className="chord__meta">
         <p className="chord__artist">{song.artist}</p>
         <h1>{song.title}</h1>
@@ -118,7 +179,15 @@ export function Chord() {
         <div className="chord__shapes" aria-label="Acordes">
           <div className="chord__shapes-row">
             {chordsUsed.map((name) => (
-              <ChordDiagram key={name} name={name} instrument={instrument} />
+              <button
+                key={name}
+                type="button"
+                className="chord__shape-btn"
+                aria-label={`Ampliar acorde ${name}`}
+                onClick={() => setDiagramModal(name)}
+              >
+                <ChordDiagram name={name} instrument={instrument} />
+              </button>
             ))}
           </div>
         </div>
@@ -128,7 +197,7 @@ export function Chord() {
       {loading && (
         <div className="chord__loading">
           <div className="loader" />
-          <p>Buscando letra e gerando cifras com Gemini Flash…</p>
+          <p>Carregando cifra…</p>
         </div>
       )}
 
@@ -143,58 +212,98 @@ export function Chord() {
 
       {chart && !loading && (
         <div className="chord__stage">
-          <div className="chord__body" ref={contentRef} style={{ fontSize: font.size }}>
-            {displaySections.map((section) => (
-              <section key={section.label} className="chord__section">
-                <span className="chord__section-label">[{sectionTitle(section.label)}]</span>
+          <div
+            className={
+              isDesktop && textColumns === 2
+                ? 'chord__body chord__body--cols-2'
+                : 'chord__body'
+            }
+            style={{ fontSize: font.size }}
+          >
+            {displaySections.map((section) => {
+              const tabSection =
+                section.lines.some((l) => l.kind === 'tab') ||
+                /tab|solo|riff|dedilhado|piano/i.test(section.label)
+              return (
+              <section
+                key={section.label}
+                className={tabSection ? 'chord__section chord__section--tab' : 'chord__section'}
+              >
+                <span
+                  className={
+                    tabSection
+                      ? 'chord__section-label chord__section-label--plain'
+                      : 'chord__section-label'
+                  }
+                >
+                  [{sectionTitle(section.label)}]
+                </span>
                 {section.lines.map((line, i) => (
-                  <div key={`${section.label}-${i}`} className="chord__line">
-                    {line.chords ? (
-                      <p className="chord__chords">
-                        {line.chords.split(/\s+/).map((ch, idx) => (
-                          <span
-                            key={idx}
-                            className={
-                              line.highlightChord && ch.includes(line.highlightChord)
-                                ? 'highlight'
-                                : undefined
-                            }
-                          >
-                            {ch}{' '}
-                          </span>
-                        ))}
-                      </p>
-                    ) : null}
-                    {line.lyrics && <p className="chord__lyrics">{line.lyrics}</p>}
+                  <div
+                    key={`${section.label}-${i}`}
+                    className={line.kind === 'tab' ? 'chord__line chord__line--tab' : 'chord__line'}
+                  >
+                    {line.kind === 'tab' ? (
+                      <pre className="chord__tab">{line.lyrics}</pre>
+                    ) : (
+                      <div className="chord__aligned">
+                        {line.chords ? (
+                          <CifraLine
+                            text={line.chords}
+                            variant="chords"
+                            onChordClick={setDiagramModal}
+                          />
+                        ) : null}
+                        {line.lyrics ? (
+                          <CifraLine
+                            text={line.lyrics}
+                            variant="lyrics"
+                            onChordClick={setDiagramModal}
+                          />
+                        ) : null}
+                      </div>
+                    )}
                   </div>
                 ))}
               </section>
-            ))}
+            )})}
 
             <footer className="chord__footer">
               <p>
-                Letra: {chart.lyricsSource === 'vagalume' ? 'Vagalume' : 'Lyrics.ovh'}
-                {chart.vagalumeUrl && (
+                {chart.lyricsSource === 'banco' ? (
                   <>
-                    {' · '}
-                    <a href={chart.vagalumeUrl} target="_blank" rel="noreferrer">
-                      Ver no Vagalume
-                    </a>
+                    Banco Cifrando
+                    {chart.vagalumeUrl && (
+                      <>
+                        {' · '}
+                        <a href={chart.vagalumeUrl} target="_blank" rel="noreferrer">
+                          Fonte original
+                        </a>
+                      </>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    Letra: {chart.lyricsSource === 'vagalume' ? 'Vagalume' : 'Lyrics.ovh'}
+                    {chart.vagalumeUrl && (
+                      <>
+                        {' · '}
+                        <a href={chart.vagalumeUrl} target="_blank" rel="noreferrer">
+                          Ver no Vagalume
+                        </a>
+                      </>
+                    )}
                   </>
                 )}
               </p>
-              <p className="chord__footer-note">
-                Cifras geradas por IA — confira o tom antes de tocar ao vivo.
-              </p>
+              {chart.lyricsSource !== 'banco' && (
+                <p className="chord__footer-note">
+                  Cifras geradas por IA — confira o tom antes de tocar ao vivo.
+                </p>
+              )}
             </footer>
           </div>
         </div>
-      )}
-
-      {!loading && chart && (
-        <button type="button" className="chord__fab" onClick={scrollDown} aria-label="Rolar para baixo">
-          <ChevronDown size={18} strokeWidth={1.75} />
-        </button>
       )}
 
       {error && (
@@ -205,24 +314,44 @@ export function Chord() {
       </div>
       </div>
 
-      <aside className="chord__side" aria-label="Ajustes da cifra">
-        <ChordTools
-          instrument={instrument}
-          onInstrument={setInstrument}
-          mode={mode}
-          onMode={setMode}
-          fontLabel={font.label}
-          canDecreaseFont={fontStep > 0}
-          canIncreaseFont={fontStep < FONT_STEPS.length - 1}
-          onFont={(direction) => setFontStep((step) => step + direction)}
-          keyName={keyName}
-          onKey={(direction) => setSemitones((value) => value + direction)}
-          capoLabelText={capoLabel(capo)}
-          canDecreaseCapo={capo > 0}
-          canIncreaseCapo={capo < 12}
-          onCapo={(direction) => setCapo((value) => value + direction)}
-        />
-      </aside>
+      {!isDesktop && !mobileToolsOpen && (
+        <button
+          type="button"
+          className="chord__tools-reveal"
+          aria-label="Mostrar ajustes da cifra"
+          onClick={() => setMobileToolsOpen(true)}
+        >
+          <ChevronUp size={18} strokeWidth={1.75} />
+          <span>Ajustes</span>
+        </button>
+      )}
+      {diagramModal && (
+        <div
+          className="chord-diagram-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="chord-diagram-modal-title"
+          onClick={() => setDiagramModal(null)}
+        >
+          <div
+            className="chord-diagram-modal__panel"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="chord-diagram-modal__close"
+              aria-label="Fechar"
+              onClick={() => setDiagramModal(null)}
+            >
+              ×
+            </button>
+            <p id="chord-diagram-modal-title" className="visually-hidden">
+              Acorde {diagramModal}
+            </p>
+            <ChordDiagram name={diagramModal} instrument={instrument} large />
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -237,6 +366,9 @@ const SECTION_NAMES: Record<string, string> = {
   BRIDGE: 'Ponte',
   OUTRO: 'Final',
   SOLO: 'Solo',
+  RIFF: 'Riff',
+  TAB: 'Tablatura',
+  PIANO: 'Piano',
   INTERLUDE: 'Interlúdio',
   INSTRUMENTAL: 'Instrumental',
   'FINAL CHORUS': 'Refrão final',
@@ -257,10 +389,7 @@ function transposeSections(sections: ChordSection[], shift: number) {
     ...section,
     lines: section.lines.map((line) => ({
       ...line,
-      chords: line.chords
-        .split(/(\s+)/)
-        .map((part) => (!part || /^\s+$/.test(part) ? part : transposeChord(part, shift)))
-        .join(''),
+      chords: line.chords ? transposeChordLine(line.chords, shift) : line.chords,
       highlightChord: line.highlightChord ? transposeChord(line.highlightChord, shift) : line.highlightChord,
     })),
   }))

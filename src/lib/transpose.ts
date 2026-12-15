@@ -51,3 +51,11 @@ export function capoLabel(fret: number) {
   if (fret <= 0) return 'Sem capo'
   return `${fret}ª casa`
 }
+
+const CHORD_IN_LINE =
+  /(?<![A-Za-z])([A-G][#b]?(?:maj|min|m|M|dim|aug|sus\d*|add\d*|maj\d*|min\d*|M\d*|º|°|ø|\+)?(?:\/[A-G][#b]?)?\d*)/g
+
+export function transposeChordLine(line: string, semitones: number) {
+  if (!semitones) return line
+  return line.replace(CHORD_IN_LINE, (match) => transposeChord(match, semitones))
+}

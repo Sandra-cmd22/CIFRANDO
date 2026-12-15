@@ -1,3 +1,5 @@
 google-genai
 supabase
 python-dotenv
+pandas
+requests

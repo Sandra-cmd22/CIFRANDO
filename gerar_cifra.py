@@ -2,6 +2,7 @@ import os
 import json
 from google import genai
 from google.genai import types
+from google.genai import errors as genai_errors
 from supabase import create_client, Client
 from dotenv import load_dotenv
 
@@ -14,8 +15,21 @@ def _env(name: str) -> str:
     return value
 
 
-supabase: Client = create_client(_env("SUPABASE_URL"), _env("SUPABASE_KEY"))
+def _supabase_key() -> str:
+    key = os.environ.get("SUPABASE_SECRET_KEY") or os.environ.get("SUPABASE_KEY")
+    if not key:
+        raise RuntimeError("Defina SUPABASE_SECRET_KEY (ou SUPABASE_KEY) no arquivo .env")
+    return key
+
+
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+supabase: Client = create_client(_env("SUPABASE_URL"), _supabase_key())
 ai_client = genai.Client(api_key=_env("GEMINI_API_KEY"))
+
+
+def _gemini_model() -> str:
+    return os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
 
 
 def gerar_e_salvar_cifra(musica_id: str, titulo: str, artista: str, letra: str):
@@ -55,14 +69,27 @@ def gerar_e_salvar_cifra(musica_id: str, titulo: str, artista: str, letra: str):
     }}
     """
 
-    response = ai_client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.2,
-        ),
-    )
+    try:
+        response = ai_client.models.generate_content(
+            model=_gemini_model(),
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                temperature=0.2,
+            ),
+        )
+    except genai_errors.ClientError as err:
+        if err.code == 402:
+            raise RuntimeError(
+                "Créditos do Google AI Studio esgotados (402 RESOURCE_EXHAUSTED). "
+                "Recarregue em https://aistudio.google.com/ ou use uma cifra que já esteja em cifras_cache."
+            ) from err
+        if err.code == 404:
+            raise RuntimeError(
+                f"Modelo Gemini não disponível ({_gemini_model()}). "
+                f"Defina GEMINI_MODEL no .env (sugestão: {DEFAULT_GEMINI_MODEL})."
+            ) from err
+        raise
 
     dados_cifra = json.loads(response.text)
 
@@ -85,10 +112,14 @@ if __name__ == "__main__":
     E o som parar
     Eu vou lembrar de você"""
 
-    cifra_pronta = gerar_e_salvar_cifra(
-        musica_id="12345",
-        titulo="Música Exemplo",
-        artista="Banda Exemplo",
-        letra=letra_exemplo,
-    )
-    print(cifra_pronta["cifra_chordpro"])
+    try:
+        cifra_pronta = gerar_e_salvar_cifra(
+            musica_id="12345",
+            titulo="Música Exemplo",
+            artista="Banda Exemplo",
+            letra=letra_exemplo,
+        )
+        print(cifra_pronta["cifra_chordpro"])
+    except RuntimeError as err:
+        print(f"Erro: {err}")
+        raise SystemExit(1) from err

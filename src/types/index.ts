@@ -7,10 +7,11 @@ export interface SongRef {
 
 export interface SearchHit extends SongRef {
   id: string
-  source?: 'vagalume' | 'lyrics.ovh'
+  source?: 'vagalume' | 'lyrics.ovh' | 'banco'
 }
 
 export interface ChordLine {
+  kind?: 'lyrics' | 'tab'
   chords: string
   lyrics: string
   highlightChord?: string
@@ -26,7 +27,7 @@ export interface ChordChart {
   title: string
   key?: string
   capo?: number
-  lyricsSource: 'vagalume' | 'lyrics.ovh'
+  lyricsSource: 'vagalume' | 'lyrics.ovh' | 'banco'
   vagalumeUrl?: string
   simple: ChordSection[]
   original: ChordSection[]
@@ -34,7 +35,7 @@ export interface ChordChart {
 
 export interface LyricsResult {
   text: string
-  source: 'vagalume' | 'lyrics.ovh'
+  source?: 'vagalume' | 'lyrics.ovh' | 'banco'
   vagalumeUrl?: string
   musId?: string
 }

@@ -83,7 +83,11 @@
   font-size: 0.9rem;
 }
 
-.home__desktop-lead {
+.layout-root--mobile .home__intro--mobile {
+  display: none;
+}
+
+.layout-root--mobile .home__header--mobile {
   display: none;
 }
 
@@ -100,18 +104,47 @@
   gap: 0.85rem 1.35rem;
 }
 
+.layout-root--mobile .category-grid {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 0.65rem;
+  margin: 0 -1.15rem;
+  padding: 0.1rem 1.15rem 0.35rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.layout-root--mobile .category-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.layout-root--mobile .category-grid > li {
+  flex: 0 0 auto;
+}
+
+.layout-root--mobile .category-card {
+  white-space: nowrap;
+}
+
 .category-card {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0;
-  border: none;
-  background: none;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
   color: #fff;
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .category-card:hover {
-  opacity: 0.75;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .category-card__icon {
@@ -121,9 +154,18 @@
 }
 
 .category-card__label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
   font-size: 0.8125rem;
   font-weight: 500;
   color: inherit;
+}
+
+.category-card__count {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .home__top .section-head,
@@ -143,20 +185,24 @@
   display: none !important;
 }
 
-.layout-root--desktop .home__desktop-lead {
-  display: block;
-  margin: 0 0 1.25rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
 .layout-root--desktop .home {
   display: block;
   max-width: var(--content-max);
 }
 
 .layout-root--desktop .category-grid {
-  gap: 1.35rem 2.75rem;
+  gap: 0.45rem 0.55rem;
+}
+
+.layout-root--desktop .category-card {
+  border-radius: 999px;
+  border-color: rgba(255, 255, 255, 0.1);
+  padding: 0.4rem 0.65rem;
+}
+
+.layout-root--desktop .category-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .layout-root--desktop .song-grid--top {

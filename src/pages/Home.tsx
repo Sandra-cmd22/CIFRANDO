@@ -1,44 +1,53 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  AudioLines,
-  Disc3,
-  Drum,
-  Flame,
-  Globe,
-  Guitar,
-  Headphones,
-  Mic2,
-  Music2,
-  Piano,
-  Radio,
-  Search,
-  Sun,
-  Zap,
-} from 'lucide-react'
+import { Disc3, Guitar, Headphones, Music2, Piano, Search } from 'lucide-react'
 import { SongCard } from '../components/SongCard'
-import { CATEGORIES, MOST_ACCESSED, RECENT_RELEASES } from '../lib/catalog'
+import { getMostAccessed } from '../lib/accessStats'
+import { categoriesWithCounts, type BancoCategoryId } from '../lib/cifraCategories'
+import { DESTAQUES_BANCO } from '../lib/cifraBanco'
+import { getRecent } from '../lib/recent'
+import type { SongRef } from '../types'
 import './Home.css'
 
-const CATEGORY_ICONS = {
-  rock: Guitar,
-  mpb: Music2,
+const CATEGORY_ICONS: Record<BancoCategoryId, typeof Guitar> = {
   pop: Disc3,
-  sertanejo: Mic2,
-  gospel: Radio,
-  forro: Drum,
-  pagode: Drum,
-  samba: Drum,
-  funk: Zap,
-  axe: Flame,
-  reggae: Sun,
-  indie: Headphones,
-  eletronica: AudioLines,
-  jazz: Piano,
-  country: Guitar,
-  internacional: Globe,
-} as const
+  rock: Guitar,
+  alternativo: Headphones,
+  classicos: Piano,
+}
+
+function useHomeLists() {
+  const read = () => ({
+    most: getMostAccessed(10),
+    recent: getRecent(),
+  })
+  const [lists, setLists] = useState(read)
+
+  useEffect(() => {
+    const refresh = () => setLists(read())
+    refresh()
+    window.addEventListener('cifrando:history', refresh)
+    window.addEventListener('focus', refresh)
+    return () => {
+      window.removeEventListener('cifrando:history', refresh)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [])
+
+  return lists
+}
 
 export function Home() {
+  const { most, recent } = useHomeLists()
+  const mostDisplayed: SongRef[] = most.length > 0 ? most : DESTAQUES_BANCO
+  const [categories, setCategories] = useState<
+    Awaited<ReturnType<typeof categoriesWithCounts>>
+  >([])
+
+  useEffect(() => {
+    categoriesWithCounts().then(setCategories)
+  }, [])
+
   return (
     <div className="home page">
       <header className="home__header home__header--mobile">
@@ -65,26 +74,23 @@ export function Home() {
         </Link>
       </section>
 
-      <p className="home__desktop-lead">Explore por categoria ou abra as mais buscadas.</p>
-
       <section className="home__categories" aria-labelledby="cat-heading">
         <div className="section-head">
           <h2 id="cat-heading">Categorias</h2>
         </div>
         <ul className="category-grid">
-          {CATEGORIES.map((cat) => {
-            const Icon =
-              CATEGORY_ICONS[cat.id as keyof typeof CATEGORY_ICONS] ?? Music2
+          {categories.map((cat) => {
+            const Icon = CATEGORY_ICONS[cat.id] ?? Music2
             return (
               <li key={cat.id}>
-                <Link
-                  to={`/busca?q=${encodeURIComponent(cat.query)}`}
-                  className="category-card"
-                >
+                <Link to={`/busca?cat=${cat.id}`} className="category-card">
                   <span className="category-card__icon" aria-hidden>
                     <Icon size={16} strokeWidth={1.75} color="#fff" />
                   </span>
-                  <span className="category-card__label">{cat.label}</span>
+                  <span className="category-card__label">
+                    {cat.label}
+                    <span className="category-card__count">{cat.count}</span>
+                  </span>
                 </Link>
               </li>
             )
@@ -98,7 +104,7 @@ export function Home() {
           <Link to="/busca">Ver busca</Link>
         </div>
         <div className="song-grid song-grid--top">
-          {MOST_ACCESSED.map((song, index) => (
+          {mostDisplayed.map((song, index) => (
             <SongCard
               key={`${song.artist}-${song.title}`}
               song={song}
@@ -109,16 +115,18 @@ export function Home() {
         </div>
       </section>
 
-      <section className="home__recent" aria-labelledby="recent-heading">
-        <div className="section-head">
-          <h2 id="recent-heading">Lançamentos recentes</h2>
-        </div>
-        <div className="song-grid song-grid--top">
-          {RECENT_RELEASES.map((song) => (
-            <SongCard key={`${song.artist}-${song.title}`} song={song} compact />
-          ))}
-        </div>
-      </section>
+      {recent.length > 0 && (
+        <section className="home__recent" aria-labelledby="recent-heading">
+          <div className="section-head">
+            <h2 id="recent-heading">Abertas recentemente</h2>
+          </div>
+          <div className="song-grid song-grid--top">
+            {recent.map((song) => (
+              <SongCard key={`${song.artist}-${song.title}`} song={song} compact />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import type { SongRef } from '../types'
+import { recordAccess } from './accessStats'
 
 const KEY = 'cifrando:recent'
 const MAX = 12
@@ -14,6 +15,7 @@ export function getRecent(): SongRef[] {
 }
 
 export function pushRecent(song: SongRef) {
+  recordAccess(song)
   const list = getRecent().filter(
     (s) =>
       !(
@@ -24,6 +26,7 @@ export function pushRecent(song: SongRef) {
   list.unshift(song)
   try {
     localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX)))
+    window.dispatchEvent(new Event('cifrando:history'))
   } catch {
     /* modo privado / quota */
   }

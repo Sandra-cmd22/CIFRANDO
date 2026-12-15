@@ -11,7 +11,7 @@
   --radius-lg: 22px;
   --radius-md: 14px;
   --radius-pill: 999px;
-  --nav-height: 76px;
+  --nav-height: 86px;
   --font: 'LL Circular', 'LL Circular Book', Circular, 'Circular Std', 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-display: var(--font);
   --font-circular: var(--font);
@@ -22,6 +22,12 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  max-width: 100%;
+  overscroll-behavior-x: none;
 }
 
 html,
@@ -37,7 +43,31 @@ body {
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+  overflow-x: hidden;
+  max-width: 100%;
+  overscroll-behavior-x: none;
+}
+
+#root {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.layout-root--mobile {
+  overflow-x: hidden;
+  max-width: 100%;
+  touch-action: manipulation;
+}
+
+.layout-root--mobile .app-shell {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.layout-root--mobile .page {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
 }
 
 body::before {
@@ -89,15 +119,16 @@ input {
 
 .glass-nav {
   position: fixed;
-  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  bottom: env(safe-area-inset-bottom, 0px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(calc(100% - 1.5rem), 380px);
+  width: min(calc(100% - 1rem), 380px);
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 0.45rem 0.75rem;
-  border-radius: var(--radius-pill);
+  padding: 0.55rem 0.7rem 0.5rem;
+  min-height: 62px;
+  border-radius: 8px;
   background: rgba(20, 20, 20, 0.72);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -106,25 +137,38 @@ input {
   z-index: 100;
 }
 
-.nav-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
+.nav-item {
+  min-width: 64px;
+  padding: 0.28rem 0.4rem 0.22rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
   color: var(--text-muted);
   transition:
     background 0.2s,
     color 0.2s;
 }
 
-.nav-btn.active {
-  background: var(--accent);
-  color: #052e16;
-  box-shadow: 0 0 16px var(--accent-glow);
+.nav-item__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
-.nav-btn:not(.active):hover {
+.nav-item--active {
+  background: transparent;
+  color: var(--accent);
+}
+
+.nav-item--active .nav-item__label {
+  color: var(--accent);
+}
+
+.nav-item:not(.nav-item--active):hover {
   color: var(--text);
   background: rgba(255, 255, 255, 0.06);
 }

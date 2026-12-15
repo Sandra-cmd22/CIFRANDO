@@ -15,3 +15,12 @@ create table cifras_cache (
   cifra_chordpro text not null,
   created_at timestamp with time zone default timezone('utc'::text, now())
 );
+
+-- Leitura pública das cifras no app (chave publishable)
+alter table cifras_cache enable row level security;
+
+create policy "cifras_cache_leitura_publica"
+  on cifras_cache
+  for select
+  to anon, authenticated
+  using (true);

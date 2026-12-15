@@ -1,11 +1,13 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Search } from 'lucide-react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import './SiteHeader.css'
 
 export function SiteHeader() {
   const navigate = useNavigate()
+  const { pathname, search } = useLocation()
   const [params] = useSearchParams()
+  const onSavedPage = pathname === '/busca' && new URLSearchParams(search).get('salvas') === '1'
   const q = params.get('q') ?? ''
   const [value, setValue] = useState(q)
 
@@ -37,6 +39,14 @@ export function SiteHeader() {
             enterKeyHint="search"
           />
         </form>
+
+        <Link
+          to="/busca?salvas=1"
+          className="site-header__saved"
+          aria-current={onSavedPage ? 'page' : undefined}
+        >
+          Favoritos
+        </Link>
       </div>
     </header>
   )

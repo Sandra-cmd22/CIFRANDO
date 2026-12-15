@@ -1,0 +1,2452 @@
+[
+  {
+    "titulo": "I'm WithYou",
+    "artista": "Avril Lavigne",
+    "tom": "A"
+  },
+  {
+    "titulo": "Complicated",
+    "artista": "Avril Lavigne",
+    "tom": "F"
+  },
+  {
+    "titulo": "Nobody's Home",
+    "artista": "Avril Lavigne",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "My Happy Ending",
+    "artista": "Avril Lavigne",
+    "tom": "D"
+  },
+  {
+    "titulo": "Sk8er Boy",
+    "artista": "Avril Lavigne",
+    "tom": "Dm"
+  },
+  {
+    "titulo": "When You're Gone",
+    "artista": "Avril Lavigne",
+    "tom": "G"
+  },
+  {
+    "titulo": "Wish You Were Here",
+    "artista": "Avril Lavigne",
+    "tom": "E"
+  },
+  {
+    "titulo": "Tomorrow",
+    "artista": "Avril Lavigne",
+    "tom": "C"
+  },
+  {
+    "titulo": "Don't Tell Me",
+    "artista": "Avril Lavigne",
+    "tom": "E"
+  },
+  {
+    "titulo": "Breakaway",
+    "artista": "Avril Lavigne",
+    "tom": "C"
+  },
+  {
+    "titulo": "You And Me",
+    "artista": "Lifehouse",
+    "tom": "G"
+  },
+  {
+    "titulo": "Everything",
+    "artista": "Lifehouse",
+    "tom": "E"
+  },
+  {
+    "titulo": "Blind",
+    "artista": "Lifehouse",
+    "tom": "A"
+  },
+  {
+    "titulo": "Hanging by a moment",
+    "artista": "Lifehouse",
+    "tom": "E"
+  },
+  {
+    "titulo": "Broken",
+    "artista": "Lifehouse",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Simon",
+    "artista": "Lifehouse",
+    "tom": "E"
+  },
+  {
+    "titulo": "Spin",
+    "artista": "Lifehouse",
+    "tom": "B"
+  },
+  {
+    "titulo": "You Belong To Me",
+    "artista": "Lifehouse",
+    "tom": "G"
+  },
+  {
+    "titulo": "Take Me Away",
+    "artista": "Lifehouse",
+    "tom": "E"
+  },
+  {
+    "titulo": "Sick Cycle Carousel",
+    "artista": "Lifehouse",
+    "tom": "C"
+  },
+  {
+    "titulo": "Photograph",
+    "artista": "Ed Sheeran",
+    "tom": "E"
+  },
+  {
+    "titulo": "Perfect",
+    "artista": "Ed Sheeran",
+    "tom": "G"
+  },
+  {
+    "titulo": "Thinking OutLoud",
+    "artista": "Ed Sheeran",
+    "tom": "C"
+  },
+  {
+    "titulo": "Shape Of You",
+    "artista": "Ed Sheeran",
+    "tom": "C#m"
+  },
+  {
+    "titulo": "Shivers",
+    "artista": "Ed Sheeran",
+    "tom": "Bm"
+  },
+  {
+    "titulo": "EyesClosed",
+    "artista": "Ed Sheeran",
+    "tom": "D"
+  },
+  {
+    "titulo": "I See Fire",
+    "artista": "Ed Sheeran",
+    "tom": "Bbm"
+  },
+  {
+    "titulo": "Give Me Love",
+    "artista": "Ed Sheeran",
+    "tom": "Bbm"
+  },
+  {
+    "titulo": "Castle On The Hill",
+    "artista": "Ed Sheeran",
+    "tom": "D"
+  },
+  {
+    "titulo": "The a Team",
+    "artista": "Ed Sheeran",
+    "tom": "A"
+  },
+  {
+    "titulo": "august",
+    "artista": "Taylor Swift",
+    "tom": "F"
+  },
+  {
+    "titulo": "Back ToDecember",
+    "artista": "Taylor Swift",
+    "tom": "D"
+  },
+  {
+    "titulo": "I Knew It, I Knew You",
+    "artista": "Taylor Swift",
+    "tom": "A"
+  },
+  {
+    "titulo": "LoveStory",
+    "artista": "Taylor Swift",
+    "tom": "D"
+  },
+  {
+    "titulo": "You Belong WithMe",
+    "artista": "Taylor Swift",
+    "tom": "F#"
+  },
+  {
+    "titulo": "The Fate ofOphelia",
+    "artista": "Taylor Swift",
+    "tom": "F"
+  },
+  {
+    "titulo": "cardigan",
+    "artista": "Taylor Swift",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "Enchanted",
+    "artista": "Taylor Swift",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "All Too Well (10 Minute Version)",
+    "artista": "Taylor Swift",
+    "tom": "C"
+  },
+  {
+    "titulo": "Lover",
+    "artista": "Taylor Swift",
+    "tom": "G"
+  },
+  {
+    "titulo": "Angels LikeYou",
+    "artista": "MILEY",
+    "tom": "F"
+  },
+  {
+    "titulo": "The Climb",
+    "artista": "MILEY",
+    "tom": "E"
+  },
+  {
+    "titulo": "Flowers",
+    "artista": "MILEY",
+    "tom": "C"
+  },
+  {
+    "titulo": "Wrecking Ball",
+    "artista": "MILEY",
+    "tom": "F"
+  },
+  {
+    "titulo": "When I Look At You",
+    "artista": "MILEY",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Nothing Breaks Like a Heart",
+    "artista": "MILEY",
+    "tom": "Bbm"
+  },
+  {
+    "titulo": "Party In The USA",
+    "artista": "MILEY",
+    "tom": "E"
+  },
+  {
+    "titulo": "Jolene",
+    "artista": "MILEY",
+    "tom": "Cm"
+  },
+  {
+    "titulo": "Butterfly Fly Away",
+    "artista": "MILEY",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "We Can’t Stop",
+    "artista": "MILEY",
+    "tom": "A"
+  },
+  {
+    "titulo": "LoveYourself",
+    "artista": "Justin Bieber",
+    "tom": "E"
+  },
+  {
+    "titulo": "Baby",
+    "artista": "Justin Bieber",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "Mistletoe",
+    "artista": "Justin Bieber",
+    "tom": "A"
+  },
+  {
+    "titulo": "That Should Be Me (Feat. RascalFlatts)",
+    "artista": "Justin Bieber",
+    "tom": "Cm"
+  },
+  {
+    "titulo": "Beauty And a Beat (feat. Nicki Minaj)",
+    "artista": "Justin Bieber",
+    "tom": "C"
+  },
+  {
+    "titulo": "One Less Lonely Girl",
+    "artista": "Justin Bieber",
+    "tom": "D"
+  },
+  {
+    "titulo": "Ghost",
+    "artista": "Justin Bieber",
+    "tom": "D"
+  },
+  {
+    "titulo": "Yukon",
+    "artista": "Justin Bieber",
+    "tom": "Gm"
+  },
+  {
+    "titulo": "Sorry",
+    "artista": "Justin Bieber",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "Favorite Girl",
+    "artista": "Justin Bieber",
+    "tom": "C"
+  },
+  {
+    "titulo": "Someone LikeYou",
+    "artista": "Adele",
+    "tom": "A"
+  },
+  {
+    "titulo": "Rolling In TheDeep",
+    "artista": "Adele",
+    "tom": "Cm"
+  },
+  {
+    "titulo": "Skyfall",
+    "artista": "Adele",
+    "tom": "Cm"
+  },
+  {
+    "titulo": "Set Fire To The Rain",
+    "artista": "Adele",
+    "tom": "F"
+  },
+  {
+    "titulo": "Hello",
+    "artista": "Adele",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "Easy On Me",
+    "artista": "Adele",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "Love In The Dark",
+    "artista": "Adele",
+    "tom": "C"
+  },
+  {
+    "titulo": "When We Were Young",
+    "artista": "Adele",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "All I Ask",
+    "artista": "Adele",
+    "tom": "E"
+  },
+  {
+    "titulo": "Lovesong",
+    "artista": "Adele",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "Creep",
+    "artista": "Radiohead",
+    "tom": "G"
+  },
+  {
+    "titulo": "NoSurprises",
+    "artista": "Radiohead",
+    "tom": "F"
+  },
+  {
+    "titulo": "Fake PlasticTrees",
+    "artista": "Radiohead",
+    "tom": "A"
+  },
+  {
+    "titulo": "LetDown",
+    "artista": "Radiohead",
+    "tom": "A"
+  },
+  {
+    "titulo": "Exit Music (For A Film)",
+    "artista": "Radiohead",
+    "tom": "Em"
+  },
+  {
+    "titulo": "KarmaPolice",
+    "artista": "Radiohead",
+    "tom": "G"
+  },
+  {
+    "titulo": "High And Dry",
+    "artista": "Radiohead",
+    "tom": "E"
+  },
+  {
+    "titulo": "Jigsaw Falling Into Place",
+    "artista": "Radiohead",
+    "tom": "D"
+  },
+  {
+    "titulo": "Weird Fishes / Arpeggi",
+    "artista": "Radiohead",
+    "tom": "G"
+  },
+  {
+    "titulo": "Creep (Acoustic)",
+    "artista": "Radiohead",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Here WithoutYou",
+    "artista": "3 Doors Down",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Kryptonite",
+    "artista": "3 Doors Down",
+    "tom": "D"
+  },
+  {
+    "titulo": "Let me go",
+    "artista": "3 Doors Down",
+    "tom": "E"
+  },
+  {
+    "titulo": "Be like that",
+    "artista": "3 Doors Down",
+    "tom": "G"
+  },
+  {
+    "titulo": "When I'm Gone",
+    "artista": "3 Doors Down",
+    "tom": "C"
+  },
+  {
+    "titulo": "Away from the sun",
+    "artista": "3 Doors Down",
+    "tom": "C"
+  },
+  {
+    "titulo": "Landing In London",
+    "artista": "3 Doors Down",
+    "tom": "G"
+  },
+  {
+    "titulo": "It's Not My Time",
+    "artista": "3 Doors Down",
+    "tom": "C"
+  },
+  {
+    "titulo": "Loser",
+    "artista": "3 Doors Down",
+    "tom": "F#"
+  },
+  {
+    "titulo": "When Im Gone",
+    "artista": "3 Doors Down",
+    "tom": "C"
+  },
+  {
+    "titulo": "MySacrifice",
+    "artista": "Creed",
+    "tom": "D"
+  },
+  {
+    "titulo": "Don't Stop Dancing",
+    "artista": "Creed",
+    "tom": "G"
+  },
+  {
+    "titulo": "One LastBreath",
+    "artista": "Creed",
+    "tom": "D"
+  },
+  {
+    "titulo": "With Arms Wide Open",
+    "artista": "Creed",
+    "tom": "F"
+  },
+  {
+    "titulo": "Higher",
+    "artista": "Creed",
+    "tom": "D"
+  },
+  {
+    "titulo": "My Own Prison",
+    "artista": "Creed",
+    "tom": "F"
+  },
+  {
+    "titulo": "Inside Us All",
+    "artista": "Creed",
+    "tom": "C"
+  },
+  {
+    "titulo": "My sacrifice (acústico)",
+    "artista": "Creed",
+    "tom": "C"
+  },
+  {
+    "titulo": "Dont Stop Dancing",
+    "artista": "Creed",
+    "tom": "G"
+  },
+  {
+    "titulo": "My Own Prison (Acoustic)",
+    "artista": "Creed",
+    "tom": "E"
+  },
+  {
+    "titulo": "How You Remind Me",
+    "artista": "Nickelback",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "FarAway",
+    "artista": "Nickelback",
+    "tom": "B"
+  },
+  {
+    "titulo": "Photograph",
+    "artista": "Nickelback",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "Hero",
+    "artista": "Nickelback",
+    "tom": "E"
+  },
+  {
+    "titulo": "Never Gonna Be Alone",
+    "artista": "Nickelback",
+    "tom": "E"
+  },
+  {
+    "titulo": "Someday",
+    "artista": "Nickelback",
+    "tom": "D"
+  },
+  {
+    "titulo": "Rockstar",
+    "artista": "Nickelback",
+    "tom": "C"
+  },
+  {
+    "titulo": "Savin' Me",
+    "artista": "Nickelback",
+    "tom": "E"
+  },
+  {
+    "titulo": "Too Bad",
+    "artista": "Nickelback",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "If Everyone Cared",
+    "artista": "Nickelback",
+    "tom": "A"
+  },
+  {
+    "titulo": "Cake",
+    "artista": "Remi Wolf",
+    "tom": "Em"
+  },
+  {
+    "titulo": "Disco Man",
+    "artista": "Remi Wolf",
+    "tom": "A"
+  },
+  {
+    "titulo": "Hello Hello Hello",
+    "artista": "Remi Wolf",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "Sexy Villain",
+    "artista": "Remi Wolf",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Anthony Kiedis",
+    "artista": "Remi Wolf",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "Buttermilk",
+    "artista": "Remi Wolf",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Buzz Me In",
+    "artista": "Remi Wolf",
+    "tom": "E"
+  },
+  {
+    "titulo": "Cheesin",
+    "artista": "Remi Wolf",
+    "tom": "F"
+  },
+  {
+    "titulo": "Doctor",
+    "artista": "Remi Wolf",
+    "tom": "C#m"
+  },
+  {
+    "titulo": "Front Tooth",
+    "artista": "Remi Wolf",
+    "tom": "G"
+  },
+  {
+    "titulo": "DejaVu",
+    "artista": "Olivia Rodrigo",
+    "tom": "A"
+  },
+  {
+    "titulo": "thecure",
+    "artista": "Olivia Rodrigo",
+    "tom": "Bbm"
+  },
+  {
+    "titulo": "honeybee",
+    "artista": "Olivia Rodrigo",
+    "tom": "E"
+  },
+  {
+    "titulo": "less",
+    "artista": "Olivia Rodrigo",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "DriversLicense",
+    "artista": "Olivia Rodrigo",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "stupidsong",
+    "artista": "Olivia Rodrigo",
+    "tom": "B"
+  },
+  {
+    "titulo": "cigarettesmoke",
+    "artista": "Olivia Rodrigo",
+    "tom": "D"
+  },
+  {
+    "titulo": "what’s wrong with me (feat. RobertSmith)",
+    "artista": "Olivia Rodrigo",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Vampire",
+    "artista": "Olivia Rodrigo",
+    "tom": "F"
+  },
+  {
+    "titulo": "begged",
+    "artista": "Olivia Rodrigo",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "Casual",
+    "artista": "Chappell Roan",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Good Luck, Babe!",
+    "artista": "Chappell Roan",
+    "tom": "D"
+  },
+  {
+    "titulo": "Pink Pony Club",
+    "artista": "Chappell Roan",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Picture You",
+    "artista": "Chappell Roan",
+    "tom": "E"
+  },
+  {
+    "titulo": "The Subway",
+    "artista": "Chappell Roan",
+    "tom": "B"
+  },
+  {
+    "titulo": "The Subway (Unreleased)",
+    "artista": "Chappell Roan",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "Red Wine Supernova",
+    "artista": "Chappell Roan",
+    "tom": "A"
+  },
+  {
+    "titulo": "Kaleidoscope",
+    "artista": "Chappell Roan",
+    "tom": "B"
+  },
+  {
+    "titulo": "Coffee",
+    "artista": "Chappell Roan",
+    "tom": "D"
+  },
+  {
+    "titulo": "Hot To Go!",
+    "artista": "Chappell Roan",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Manchild",
+    "artista": "Sabrina Carpenter",
+    "tom": "G"
+  },
+  {
+    "titulo": "Please PleasePlease",
+    "artista": "Sabrina Carpenter",
+    "tom": "A"
+  },
+  {
+    "titulo": "Espresso",
+    "artista": "Sabrina Carpenter",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Sugar Talking",
+    "artista": "Sabrina Carpenter",
+    "tom": "Dm"
+  },
+  {
+    "titulo": "​​Cindy Lou Who",
+    "artista": "Sabrina Carpenter",
+    "tom": "C"
+  },
+  {
+    "titulo": "Taste",
+    "artista": "Sabrina Carpenter",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "Never Getting Laid",
+    "artista": "Sabrina Carpenter",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Because I Liked a Boy",
+    "artista": "Sabrina Carpenter",
+    "tom": "B"
+  },
+  {
+    "titulo": "We Almost Broke Up Again Last Night",
+    "artista": "Sabrina Carpenter",
+    "tom": "A"
+  },
+  {
+    "titulo": "Santa Doesn't Know You Like I do",
+    "artista": "Sabrina Carpenter",
+    "tom": "Bbm"
+  },
+  {
+    "titulo": "WILDFLOWER",
+    "artista": "Billie Eilish",
+    "tom": "F#m"
+  },
+  {
+    "titulo": "BIRDS OF AFEATHER",
+    "artista": "Billie Eilish",
+    "tom": "D"
+  },
+  {
+    "titulo": "Happier Than Ever",
+    "artista": "Billie Eilish",
+    "tom": "C"
+  },
+  {
+    "titulo": "I Love You",
+    "artista": "Billie Eilish",
+    "tom": "C"
+  },
+  {
+    "titulo": "TV",
+    "artista": "Billie Eilish",
+    "tom": "G"
+  },
+  {
+    "titulo": "Lovely (feat.Khalid)",
+    "artista": "Billie Eilish",
+    "tom": "C"
+  },
+  {
+    "titulo": "Idontwannabeyouanymore",
+    "artista": "Billie Eilish",
+    "tom": "Em"
+  },
+  {
+    "titulo": "What Was I MadeFor?",
+    "artista": "Billie Eilish",
+    "tom": "C"
+  },
+  {
+    "titulo": "Ocean Eyes",
+    "artista": "Billie Eilish",
+    "tom": "G"
+  },
+  {
+    "titulo": "THEGREATEST",
+    "artista": "Billie Eilish",
+    "tom": "G"
+  },
+  {
+    "titulo": "Young And Beautiful",
+    "artista": "Lana Del Rey",
+    "tom": "D"
+  },
+  {
+    "titulo": "VideoGames",
+    "artista": "Lana Del Rey",
+    "tom": "F#m"
+  },
+  {
+    "titulo": "SummertimeSadness",
+    "artista": "Lana Del Rey",
+    "tom": "E"
+  },
+  {
+    "titulo": "Brooklyn Baby",
+    "artista": "Lana Del Rey",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Born To Die",
+    "artista": "Lana Del Rey",
+    "tom": "G"
+  },
+  {
+    "titulo": "Salvatore",
+    "artista": "Lana Del Rey",
+    "tom": "D"
+  },
+  {
+    "titulo": "Cinnamon Girl",
+    "artista": "Lana Del Rey",
+    "tom": "A"
+  },
+  {
+    "titulo": "Pretty When You Cry",
+    "artista": "Lana Del Rey",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Let The Light In (feat. Father John Misty)",
+    "artista": "Lana Del Rey",
+    "tom": "F#m"
+  },
+  {
+    "titulo": "Ultraviolence",
+    "artista": "Lana Del Rey",
+    "tom": "F"
+  },
+  {
+    "titulo": "Royals",
+    "artista": "Lorde",
+    "tom": "G"
+  },
+  {
+    "titulo": "Liability",
+    "artista": "Lorde",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Ribs",
+    "artista": "Lorde",
+    "tom": "E"
+  },
+  {
+    "titulo": "Team",
+    "artista": "Lorde",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Supercut",
+    "artista": "Lorde",
+    "tom": "C"
+  },
+  {
+    "titulo": "Everybody Wants To Rule The World",
+    "artista": "Lorde",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Green Light",
+    "artista": "Lorde",
+    "tom": "A"
+  },
+  {
+    "titulo": "Buzzcut Season",
+    "artista": "Lorde",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "Writer In The Dark",
+    "artista": "Lorde",
+    "tom": "G"
+  },
+  {
+    "titulo": "Stoned At The Nail Salon",
+    "artista": "Lorde",
+    "tom": "C"
+  },
+  {
+    "titulo": "Training Season",
+    "artista": "Dua Lipa",
+    "tom": "Fm"
+  },
+  {
+    "titulo": "Don't Start Now",
+    "artista": "Dua Lipa",
+    "tom": "Bm"
+  },
+  {
+    "titulo": "Cold Heart (PNAU Remix) (feat. Elton John)",
+    "artista": "Dua Lipa",
+    "tom": "Bbm"
+  },
+  {
+    "titulo": "Levitating",
+    "artista": "Dua Lipa",
+    "tom": "Bm"
+  },
+  {
+    "titulo": "Break My Heart",
+    "artista": "Dua Lipa",
+    "tom": "A"
+  },
+  {
+    "titulo": "New Rules",
+    "artista": "Dua Lipa",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Love Again",
+    "artista": "Dua Lipa",
+    "tom": "B"
+  },
+  {
+    "titulo": "Go Easy",
+    "artista": "Dua Lipa",
+    "tom": "Bm"
+  },
+  {
+    "titulo": "Idgaf",
+    "artista": "Dua Lipa",
+    "tom": "Em"
+  },
+  {
+    "titulo": "Be The One",
+    "artista": "Dua Lipa",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "Sign Of TheTimes",
+    "artista": "Harry Styles",
+    "tom": "F"
+  },
+  {
+    "titulo": "Falling",
+    "artista": "Harry Styles",
+    "tom": "A"
+  },
+  {
+    "titulo": "Coming Up Roses",
+    "artista": "Harry Styles",
+    "tom": "C"
+  },
+  {
+    "titulo": "As It Was",
+    "artista": "Harry Styles",
+    "tom": "A"
+  },
+  {
+    "titulo": "Watermelon Sugar",
+    "artista": "Harry Styles",
+    "tom": "C"
+  },
+  {
+    "titulo": "Matilda",
+    "artista": "Harry Styles",
+    "tom": "D"
+  },
+  {
+    "titulo": "Fine Line",
+    "artista": "Harry Styles",
+    "tom": "D"
+  },
+  {
+    "titulo": "Adore You",
+    "artista": "Harry Styles",
+    "tom": "Cm"
+  },
+  {
+    "titulo": "Two Ghosts",
+    "artista": "Harry Styles",
+    "tom": "E"
+  },
+  {
+    "titulo": "Girl Crush",
+    "artista": "Harry Styles",
+    "tom": "C"
+  },
+  {
+    "titulo": "There's Nothing Holdin' Me Back",
+    "artista": "Shawn Mendes",
+    "tom": "D"
+  },
+  {
+    "titulo": "Treat You Better",
+    "artista": "Shawn Mendes",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Stitches",
+    "artista": "Shawn Mendes",
+    "tom": "Bbm"
+  },
+  {
+    "titulo": "Mercy",
+    "artista": "Shawn Mendes",
+    "tom": "D"
+  },
+  {
+    "titulo": "Never Be Alone",
+    "artista": "Shawn Mendes",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "Señorita (feat. Camila Cabello)",
+    "artista": "Shawn Mendes",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Imagination",
+    "artista": "Shawn Mendes",
+    "tom": "C"
+  },
+  {
+    "titulo": "I Know What You Did Last Summer (feat. Camila Cabello)",
+    "artista": "Shawn Mendes",
+    "tom": "C"
+  },
+  {
+    "titulo": "In My Blood",
+    "artista": "Shawn Mendes",
+    "tom": "F"
+  },
+  {
+    "titulo": "Theres Nothing Holdin Me Back",
+    "artista": "Shawn Mendes",
+    "tom": "D"
+  },
+  {
+    "titulo": "When I Was YourMan",
+    "artista": "Bruno Mars",
+    "tom": "C"
+  },
+  {
+    "titulo": "Locked Out OfHeaven",
+    "artista": "Bruno Mars",
+    "tom": "F"
+  },
+  {
+    "titulo": "Risk ItAll",
+    "artista": "Bruno Mars",
+    "tom": "Em"
+  },
+  {
+    "titulo": "Talking To TheMoon",
+    "artista": "Bruno Mars",
+    "tom": "E"
+  },
+  {
+    "titulo": "The Lazy Song",
+    "artista": "Bruno Mars",
+    "tom": "B"
+  },
+  {
+    "titulo": "Just The Way YouAre",
+    "artista": "Bruno Mars",
+    "tom": "F"
+  },
+  {
+    "titulo": "Treasure",
+    "artista": "Bruno Mars",
+    "tom": "A"
+  },
+  {
+    "titulo": "Die With a Smile (feat. LadyGaga)",
+    "artista": "Bruno Mars",
+    "tom": "A"
+  },
+  {
+    "titulo": "Versace On The Floor",
+    "artista": "Bruno Mars",
+    "tom": "D"
+  },
+  {
+    "titulo": "APT. (feat.ROSÉ)",
+    "artista": "Bruno Mars",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "The One That Got Away",
+    "artista": "Katy Perry",
+    "tom": "E"
+  },
+  {
+    "titulo": "I Kissed a Girl",
+    "artista": "Katy Perry",
+    "tom": "C"
+  },
+  {
+    "titulo": "Legendary Lovers",
+    "artista": "Katy Perry",
+    "tom": "G"
+  },
+  {
+    "titulo": "Firework",
+    "artista": "Katy Perry",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Thinking Of You",
+    "artista": "Katy Perry",
+    "tom": "E"
+  },
+  {
+    "titulo": "Roar",
+    "artista": "Katy Perry",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "Hot N' Cold",
+    "artista": "Katy Perry",
+    "tom": "G"
+  },
+  {
+    "titulo": "Teenage Dream",
+    "artista": "Katy Perry",
+    "tom": "F"
+  },
+  {
+    "titulo": "Last Friday Night",
+    "artista": "Katy Perry",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Unconditionally",
+    "artista": "Katy Perry",
+    "tom": "G"
+  },
+  {
+    "titulo": "Decode",
+    "artista": "Paramore",
+    "tom": "C"
+  },
+  {
+    "titulo": "The OnlyException",
+    "artista": "Paramore",
+    "tom": "B"
+  },
+  {
+    "titulo": "Still Into You",
+    "artista": "Paramore",
+    "tom": "F"
+  },
+  {
+    "titulo": "All I Wanted",
+    "artista": "Paramore",
+    "tom": "D"
+  },
+  {
+    "titulo": "Misery Business",
+    "artista": "Paramore",
+    "tom": "A"
+  },
+  {
+    "titulo": "Crushcrushcrush",
+    "artista": "Paramore",
+    "tom": "E"
+  },
+  {
+    "titulo": "Ain't It Fun",
+    "artista": "Paramore",
+    "tom": "E"
+  },
+  {
+    "titulo": "That's What YouGet",
+    "artista": "Paramore",
+    "tom": "Cm"
+  },
+  {
+    "titulo": "One Of Those Crazy Girls",
+    "artista": "Paramore",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Hard Times",
+    "artista": "Paramore",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "How To Save a Life",
+    "artista": "The Fray",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "Look After You",
+    "artista": "The Fray",
+    "tom": "A"
+  },
+  {
+    "titulo": "You Found Me",
+    "artista": "The Fray",
+    "tom": "B"
+  },
+  {
+    "titulo": "Never Say Never",
+    "artista": "The Fray",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "Over my Head (Cable Car)",
+    "artista": "The Fray",
+    "tom": "G"
+  },
+  {
+    "titulo": "Vienna",
+    "artista": "The Fray",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "Over My Head",
+    "artista": "The Fray",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "Heartless",
+    "artista": "The Fray",
+    "tom": "E"
+  },
+  {
+    "titulo": "Heartbeat",
+    "artista": "The Fray",
+    "tom": "G"
+  },
+  {
+    "titulo": "How To Save A Life Intro",
+    "artista": "The Fray",
+    "tom": "F"
+  },
+  {
+    "titulo": "Somewhere Only WeKnow",
+    "artista": "Keane",
+    "tom": "A"
+  },
+  {
+    "titulo": "Everybody's Changing",
+    "artista": "Keane",
+    "tom": "C"
+  },
+  {
+    "titulo": "Bedshaped",
+    "artista": "Keane",
+    "tom": "E"
+  },
+  {
+    "titulo": "This is the last time",
+    "artista": "Keane",
+    "tom": "G"
+  },
+  {
+    "titulo": "Bend and Break",
+    "artista": "Keane",
+    "tom": "E"
+  },
+  {
+    "titulo": "Is It Any Wonder",
+    "artista": "Keane",
+    "tom": "D"
+  },
+  {
+    "titulo": "A Bad Dream",
+    "artista": "Keane",
+    "tom": "D"
+  },
+  {
+    "titulo": "Sovereign Light Café",
+    "artista": "Keane",
+    "tom": "B"
+  },
+  {
+    "titulo": "Your Eyes Open",
+    "artista": "Keane",
+    "tom": "C"
+  },
+  {
+    "titulo": "Perfect Symmetry",
+    "artista": "Keane",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "Yellow",
+    "artista": "Coldplay",
+    "tom": "E"
+  },
+  {
+    "titulo": "Sparks",
+    "artista": "Coldplay",
+    "tom": "F#"
+  },
+  {
+    "titulo": "TheScientist",
+    "artista": "Coldplay",
+    "tom": "F"
+  },
+  {
+    "titulo": "Viva LaVida",
+    "artista": "Coldplay",
+    "tom": "Fm"
+  },
+  {
+    "titulo": "FixYou",
+    "artista": "Coldplay",
+    "tom": "E"
+  },
+  {
+    "titulo": "A Sky Full OfStars",
+    "artista": "Coldplay",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Clocks",
+    "artista": "Coldplay",
+    "tom": "Fm"
+  },
+  {
+    "titulo": "Paradise",
+    "artista": "Coldplay",
+    "tom": "F"
+  },
+  {
+    "titulo": "Adventure Of ALifetime",
+    "artista": "Coldplay",
+    "tom": "Am"
+  },
+  {
+    "titulo": "In My Place",
+    "artista": "Coldplay",
+    "tom": "A"
+  },
+  {
+    "titulo": "Iris",
+    "artista": "Goo Goo Dolls",
+    "tom": "Bm"
+  },
+  {
+    "titulo": "Name",
+    "artista": "Goo Goo Dolls",
+    "tom": "B"
+  },
+  {
+    "titulo": "Slide",
+    "artista": "Goo Goo Dolls",
+    "tom": "A"
+  },
+  {
+    "titulo": "Black Balloon",
+    "artista": "Goo Goo Dolls",
+    "tom": "D"
+  },
+  {
+    "titulo": "Here is Gone",
+    "artista": "Goo Goo Dolls",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "Sympathy",
+    "artista": "Goo Goo Dolls",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "Acoustic",
+    "artista": "Goo Goo Dolls",
+    "tom": "C"
+  },
+  {
+    "titulo": "Just The Way You Are",
+    "artista": "Goo Goo Dolls",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Black Ballon",
+    "artista": "Goo Goo Dolls",
+    "tom": "A"
+  },
+  {
+    "titulo": "Aint That Unusual",
+    "artista": "Goo Goo Dolls",
+    "tom": "E"
+  },
+  {
+    "titulo": "Wherever You WillGo",
+    "artista": "The Calling",
+    "tom": "D"
+  },
+  {
+    "titulo": "Just That Good",
+    "artista": "The Calling",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Adrienne",
+    "artista": "The Calling",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Wherever You Will Go (acoustic version)",
+    "artista": "The Calling",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Stigmatized",
+    "artista": "The Calling",
+    "tom": "D"
+  },
+  {
+    "titulo": "Could It Be Any Harder",
+    "artista": "The Calling",
+    "tom": "G"
+  },
+  {
+    "titulo": "Things will go my way",
+    "artista": "The Calling",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Final Answer",
+    "artista": "The Calling",
+    "tom": "B"
+  },
+  {
+    "titulo": "Anything",
+    "artista": "The Calling",
+    "tom": "E"
+  },
+  {
+    "titulo": "Our lives",
+    "artista": "The Calling",
+    "tom": "A"
+  },
+  {
+    "titulo": "TheReason",
+    "artista": "Hoobastank",
+    "tom": "E"
+  },
+  {
+    "titulo": "The Critic",
+    "artista": "Hoobastank",
+    "tom": "A"
+  },
+  {
+    "titulo": "Out Of Control",
+    "artista": "Hoobastank",
+    "tom": "A"
+  },
+  {
+    "titulo": "Remember Me",
+    "artista": "Hoobastank",
+    "tom": "F"
+  },
+  {
+    "titulo": "The Reason (Acoustic Live at \"91X Garage\")",
+    "artista": "Hoobastank",
+    "tom": "A"
+  },
+  {
+    "titulo": "Crawling In The Dark",
+    "artista": "Hoobastank",
+    "tom": "D"
+  },
+  {
+    "titulo": "Same Direction",
+    "artista": "Hoobastank",
+    "tom": "G"
+  },
+  {
+    "titulo": "Running away",
+    "artista": "Hoobastank",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Open Your Eyes",
+    "artista": "Hoobastank",
+    "tom": "E"
+  },
+  {
+    "titulo": "First Of Me",
+    "artista": "Hoobastank",
+    "tom": "C"
+  },
+  {
+    "titulo": "Drive",
+    "artista": "Incubus",
+    "tom": "Em"
+  },
+  {
+    "titulo": "Wish You Were Here",
+    "artista": "Incubus",
+    "tom": "E"
+  },
+  {
+    "titulo": "Pardon Me",
+    "artista": "Incubus",
+    "tom": "E"
+  },
+  {
+    "titulo": "Love Hurts",
+    "artista": "Incubus",
+    "tom": "G"
+  },
+  {
+    "titulo": "I Wish You Were Here",
+    "artista": "Incubus",
+    "tom": "D"
+  },
+  {
+    "titulo": "Dig",
+    "artista": "Incubus",
+    "tom": "E"
+  },
+  {
+    "titulo": "Anna Molly",
+    "artista": "Incubus",
+    "tom": "C"
+  },
+  {
+    "titulo": "Nice To Know You",
+    "artista": "Incubus",
+    "tom": "B"
+  },
+  {
+    "titulo": "Megalomaniac",
+    "artista": "Incubus",
+    "tom": "C"
+  },
+  {
+    "titulo": "11am",
+    "artista": "Incubus",
+    "tom": "F"
+  },
+  {
+    "titulo": "My Hero",
+    "artista": "Foo Fighters",
+    "tom": "E"
+  },
+  {
+    "titulo": "Times LikeThese",
+    "artista": "Foo Fighters",
+    "tom": "G"
+  },
+  {
+    "titulo": "Everlong",
+    "artista": "Foo Fighters",
+    "tom": "D"
+  },
+  {
+    "titulo": "Learn to Fly",
+    "artista": "Foo Fighters",
+    "tom": "A"
+  },
+  {
+    "titulo": "Best OfYou",
+    "artista": "Foo Fighters",
+    "tom": "C#m"
+  },
+  {
+    "titulo": "Walk",
+    "artista": "Foo Fighters",
+    "tom": "A"
+  },
+  {
+    "titulo": "The Pretender",
+    "artista": "Foo Fighters",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Big Me",
+    "artista": "Foo Fighters",
+    "tom": "C"
+  },
+  {
+    "titulo": "All My Life",
+    "artista": "Foo Fighters",
+    "tom": "F"
+  },
+  {
+    "titulo": "These Days",
+    "artista": "Foo Fighters",
+    "tom": "G"
+  },
+  {
+    "titulo": "Californication",
+    "artista": "Red Hot Chili Peppers",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Under TheBridge",
+    "artista": "Red Hot Chili Peppers",
+    "tom": "E"
+  },
+  {
+    "titulo": "Otherside",
+    "artista": "Red Hot Chili Peppers",
+    "tom": "Am"
+  },
+  {
+    "titulo": "ScarTissue",
+    "artista": "Red Hot Chili Peppers",
+    "tom": "F"
+  },
+  {
+    "titulo": "Dark Necessities",
+    "artista": "Red Hot Chili Peppers",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "Can't Stop",
+    "artista": "Red Hot Chili Peppers",
+    "tom": "Em"
+  },
+  {
+    "titulo": "Snow (HeyOh)",
+    "artista": "Red Hot Chili Peppers",
+    "tom": "B"
+  },
+  {
+    "titulo": "By The Way",
+    "artista": "Red Hot Chili Peppers",
+    "tom": "F"
+  },
+  {
+    "titulo": "Dani California",
+    "artista": "Red Hot Chili Peppers",
+    "tom": "C"
+  },
+  {
+    "titulo": "The Zephyr Song",
+    "artista": "Red Hot Chili Peppers",
+    "tom": "C"
+  },
+  {
+    "titulo": "Numb",
+    "artista": "Linkin Park",
+    "tom": "Gm"
+  },
+  {
+    "titulo": "Crawling",
+    "artista": "Linkin Park",
+    "tom": "E"
+  },
+  {
+    "titulo": "In TheEnd",
+    "artista": "Linkin Park",
+    "tom": "Em"
+  },
+  {
+    "titulo": "Leave Out All The Rest",
+    "artista": "Linkin Park",
+    "tom": "C"
+  },
+  {
+    "titulo": "Somewhere I Belong",
+    "artista": "Linkin Park",
+    "tom": "Db"
+  },
+  {
+    "titulo": "What I've Done",
+    "artista": "Linkin Park",
+    "tom": "A"
+  },
+  {
+    "titulo": "The EmptinessMachine",
+    "artista": "Linkin Park",
+    "tom": "Dm"
+  },
+  {
+    "titulo": "Given Up",
+    "artista": "Linkin Park",
+    "tom": "E"
+  },
+  {
+    "titulo": "One More Light",
+    "artista": "Linkin Park",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "Faint",
+    "artista": "Linkin Park",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Bring Me To Life",
+    "artista": "Evanescence",
+    "tom": "G"
+  },
+  {
+    "titulo": "Going Under",
+    "artista": "Evanescence",
+    "tom": "D"
+  },
+  {
+    "titulo": "MyImmortal",
+    "artista": "Evanescence",
+    "tom": "A"
+  },
+  {
+    "titulo": "Call Me When You're Sober",
+    "artista": "Evanescence",
+    "tom": "G"
+  },
+  {
+    "titulo": "Lithium",
+    "artista": "Evanescence",
+    "tom": "A"
+  },
+  {
+    "titulo": "Everybody's Fool",
+    "artista": "Evanescence",
+    "tom": "F"
+  },
+  {
+    "titulo": "Broken",
+    "artista": "Evanescence",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Tourniquet",
+    "artista": "Evanescence",
+    "tom": "G"
+  },
+  {
+    "titulo": "My Immortal(acústico)",
+    "artista": "Evanescence",
+    "tom": "A"
+  },
+  {
+    "titulo": "Hello",
+    "artista": "Evanescence",
+    "tom": "D"
+  },
+  {
+    "titulo": "Wonderwall",
+    "artista": "Oasis",
+    "tom": "F#m"
+  },
+  {
+    "titulo": "Don't Look Back InAnger",
+    "artista": "Oasis",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Stop Crying Your HeartOut",
+    "artista": "Oasis",
+    "tom": "D"
+  },
+  {
+    "titulo": "Don't Go Away",
+    "artista": "Oasis",
+    "tom": "C"
+  },
+  {
+    "titulo": "Stand ByMe",
+    "artista": "Oasis",
+    "tom": "G"
+  },
+  {
+    "titulo": "Little By Little",
+    "artista": "Oasis",
+    "tom": "G"
+  },
+  {
+    "titulo": "Champagne Supernova",
+    "artista": "Oasis",
+    "tom": "D"
+  },
+  {
+    "titulo": "LiveForever",
+    "artista": "Oasis",
+    "tom": "G"
+  },
+  {
+    "titulo": "Whatever",
+    "artista": "Oasis",
+    "tom": "G"
+  },
+  {
+    "titulo": "Dont Look Back In Anger",
+    "artista": "Oasis",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Love of MyLife",
+    "artista": "Queen",
+    "tom": "D"
+  },
+  {
+    "titulo": "BohemianRhapsody",
+    "artista": "Queen",
+    "tom": "F"
+  },
+  {
+    "titulo": "I Want To Break Free",
+    "artista": "Queen",
+    "tom": "E"
+  },
+  {
+    "titulo": "Crazy Little Thing CalledLove",
+    "artista": "Queen",
+    "tom": "D"
+  },
+  {
+    "titulo": "Don't Stop MeNow",
+    "artista": "Queen",
+    "tom": "F"
+  },
+  {
+    "titulo": "We Are The Champions",
+    "artista": "Queen",
+    "tom": "Cm"
+  },
+  {
+    "titulo": "Under Pressure",
+    "artista": "Queen",
+    "tom": "C"
+  },
+  {
+    "titulo": "Somebody To Love",
+    "artista": "Queen",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "I Was Born To Love You",
+    "artista": "Queen",
+    "tom": "F#"
+  },
+  {
+    "titulo": "Another One Bites The Dust",
+    "artista": "Queen",
+    "tom": "C"
+  },
+  {
+    "titulo": "With Or WithoutYou",
+    "artista": "U2",
+    "tom": "D"
+  },
+  {
+    "titulo": "One",
+    "artista": "U2",
+    "tom": "C"
+  },
+  {
+    "titulo": "I Still Haven't Found What I'm LookingFor",
+    "artista": "U2",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Where the Streets Have No Name",
+    "artista": "U2",
+    "tom": "G"
+  },
+  {
+    "titulo": "Stay",
+    "artista": "U2",
+    "tom": "F"
+  },
+  {
+    "titulo": "Sunday Bloody Sunday",
+    "artista": "U2",
+    "tom": "Bbm"
+  },
+  {
+    "titulo": "Pride (In The Name Of Love)",
+    "artista": "U2",
+    "tom": "E"
+  },
+  {
+    "titulo": "Stuck in a Moment You Can't Get Out Of",
+    "artista": "U2",
+    "tom": "E"
+  },
+  {
+    "titulo": "Beautiful Day",
+    "artista": "U2",
+    "tom": "D"
+  },
+  {
+    "titulo": "New YearsDay",
+    "artista": "U2",
+    "tom": "G#m"
+  },
+  {
+    "titulo": "Losing MyReligion",
+    "artista": "R.E.M.",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Everybody Hurts",
+    "artista": "R.E.M.",
+    "tom": "G"
+  },
+  {
+    "titulo": "The one I Love",
+    "artista": "R.E.M.",
+    "tom": "Em"
+  },
+  {
+    "titulo": "Shiny Happy People",
+    "artista": "R.E.M.",
+    "tom": "D"
+  },
+  {
+    "titulo": "Imitation of Life",
+    "artista": "R.E.M.",
+    "tom": "G"
+  },
+  {
+    "titulo": "Drive",
+    "artista": "R.E.M.",
+    "tom": "C"
+  },
+  {
+    "titulo": "Man On the Moon",
+    "artista": "R.E.M.",
+    "tom": "G"
+  },
+  {
+    "titulo": "Everybory Hurts",
+    "artista": "R.E.M.",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "It's The End Of The World As We Know It (And I Feel Fine)",
+    "artista": "R.E.M.",
+    "tom": "C"
+  },
+  {
+    "titulo": "Orange Crush",
+    "artista": "R.E.M.",
+    "tom": "B"
+  },
+  {
+    "titulo": "Zombie",
+    "artista": "The Cranberries",
+    "tom": "Em"
+  },
+  {
+    "titulo": "Linger",
+    "artista": "The Cranberries",
+    "tom": "D"
+  },
+  {
+    "titulo": "Ode To My Family",
+    "artista": "The Cranberries",
+    "tom": "D"
+  },
+  {
+    "titulo": "Dreams",
+    "artista": "The Cranberries",
+    "tom": "D"
+  },
+  {
+    "titulo": "Animal Instinct",
+    "artista": "The Cranberries",
+    "tom": "G"
+  },
+  {
+    "titulo": "When You Are Gone",
+    "artista": "The Cranberries",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "Just My Imagination",
+    "artista": "The Cranberries",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "Kiss Me",
+    "artista": "The Cranberries",
+    "tom": "C"
+  },
+  {
+    "titulo": "Promises",
+    "artista": "The Cranberries",
+    "tom": "Em"
+  },
+  {
+    "titulo": "Sunday",
+    "artista": "The Cranberries",
+    "tom": "F"
+  },
+  {
+    "titulo": "Ironic",
+    "artista": "Alanis Morissette",
+    "tom": "B"
+  },
+  {
+    "titulo": "Head Over Feet",
+    "artista": "Alanis Morissette",
+    "tom": "C"
+  },
+  {
+    "titulo": "You Oughta Know",
+    "artista": "Alanis Morissette",
+    "tom": "E"
+  },
+  {
+    "titulo": "You Learn",
+    "artista": "Alanis Morissette",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Ironic (Acoustic)",
+    "artista": "Alanis Morissette",
+    "tom": "E"
+  },
+  {
+    "titulo": "Hand In My Pocket",
+    "artista": "Alanis Morissette",
+    "tom": "D"
+  },
+  {
+    "titulo": "King of Pain",
+    "artista": "Alanis Morissette",
+    "tom": "C"
+  },
+  {
+    "titulo": "That I Would Be Good",
+    "artista": "Alanis Morissette",
+    "tom": "A"
+  },
+  {
+    "titulo": "Uninvited",
+    "artista": "Alanis Morissette",
+    "tom": "G"
+  },
+  {
+    "titulo": "Thank U",
+    "artista": "Alanis Morissette",
+    "tom": "C"
+  },
+  {
+    "titulo": "It's My Life",
+    "artista": "Bon Jovi",
+    "tom": "Cm"
+  },
+  {
+    "titulo": "Livin' On APrayer",
+    "artista": "Bon Jovi",
+    "tom": "Em"
+  },
+  {
+    "titulo": "Always",
+    "artista": "Bon Jovi",
+    "tom": "E"
+  },
+  {
+    "titulo": "Misunderstood",
+    "artista": "Bon Jovi",
+    "tom": "G"
+  },
+  {
+    "titulo": "Bed of Roses",
+    "artista": "Bon Jovi",
+    "tom": "F"
+  },
+  {
+    "titulo": "You Give Love A BadName",
+    "artista": "Bon Jovi",
+    "tom": "A"
+  },
+  {
+    "titulo": "Wanted Dead Or Alive",
+    "artista": "Bon Jovi",
+    "tom": "G"
+  },
+  {
+    "titulo": "I'll Be There For You",
+    "artista": "Bon Jovi",
+    "tom": "D"
+  },
+  {
+    "titulo": "Blaze Of Glory",
+    "artista": "Bon Jovi",
+    "tom": "C"
+  },
+  {
+    "titulo": "Never Say Goodbye",
+    "artista": "Bon Jovi",
+    "tom": "D"
+  },
+  {
+    "titulo": "Everything I Do",
+    "artista": "Bryan Adams",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Heaven",
+    "artista": "Bryan Adams",
+    "tom": "C"
+  },
+  {
+    "titulo": "Summer of '69",
+    "artista": "Bryan Adams",
+    "tom": "D"
+  },
+  {
+    "titulo": "Have You Ever Really Loved a Woman",
+    "artista": "Bryan Adams",
+    "tom": "A"
+  },
+  {
+    "titulo": "Please forgive me",
+    "artista": "Bryan Adams",
+    "tom": "A"
+  },
+  {
+    "titulo": "Everything I Do (I Do It For You)",
+    "artista": "Bryan Adams",
+    "tom": "C"
+  },
+  {
+    "titulo": "Straight From The Heart",
+    "artista": "Bryan Adams",
+    "tom": "C"
+  },
+  {
+    "titulo": "Run To You",
+    "artista": "Bryan Adams",
+    "tom": "B"
+  },
+  {
+    "titulo": "(Everything I Do) I Do It For You",
+    "artista": "Bryan Adams",
+    "tom": "D"
+  },
+  {
+    "titulo": "Wherever You Go",
+    "artista": "Bryan Adams",
+    "tom": "C"
+  },
+  {
+    "titulo": "It Must Have Been Love",
+    "artista": "Roxette",
+    "tom": "C"
+  },
+  {
+    "titulo": "Spending My Time",
+    "artista": "Roxette",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Listen To Your Heart",
+    "artista": "Roxette",
+    "tom": "G"
+  },
+  {
+    "titulo": "The Look",
+    "artista": "Roxette",
+    "tom": "A"
+  },
+  {
+    "titulo": "Joyride",
+    "artista": "Roxette",
+    "tom": "A"
+  },
+  {
+    "titulo": "Fading Like A Flower",
+    "artista": "Roxette",
+    "tom": "F"
+  },
+  {
+    "titulo": "Crash! Boom! Bang!",
+    "artista": "Roxette",
+    "tom": "A"
+  },
+  {
+    "titulo": "How Do You Do!",
+    "artista": "Roxette",
+    "tom": "C"
+  },
+  {
+    "titulo": "Dressed For Success",
+    "artista": "Roxette",
+    "tom": "F"
+  },
+  {
+    "titulo": "Un Dia Sin Ti",
+    "artista": "Roxette",
+    "tom": "F#m"
+  },
+  {
+    "titulo": "Take OnMe",
+    "artista": "a-ha",
+    "tom": "A"
+  },
+  {
+    "titulo": "Take On Me (Acoustic)",
+    "artista": "a-ha",
+    "tom": "A"
+  },
+  {
+    "titulo": "Hunting High and Low",
+    "artista": "a-ha",
+    "tom": "C"
+  },
+  {
+    "titulo": "Crying In The Rain",
+    "artista": "a-ha",
+    "tom": "D"
+  },
+  {
+    "titulo": "You Are The One",
+    "artista": "a-ha",
+    "tom": "C"
+  },
+  {
+    "titulo": "Stay On These Roads",
+    "artista": "a-ha",
+    "tom": "F"
+  },
+  {
+    "titulo": "I've Been Losing You",
+    "artista": "a-ha",
+    "tom": "C"
+  },
+  {
+    "titulo": "There's Never a Forever Thing",
+    "artista": "a-ha",
+    "tom": "Cm"
+  },
+  {
+    "titulo": "Early Morning",
+    "artista": "a-ha",
+    "tom": "D"
+  },
+  {
+    "titulo": "Summer Moved On",
+    "artista": "a-ha",
+    "tom": "D"
+  },
+  {
+    "titulo": "Everybody Wants To Rule The World",
+    "artista": "Tears For Fears",
+    "tom": "D"
+  },
+  {
+    "titulo": "Head Over Heels",
+    "artista": "Tears For Fears",
+    "tom": "D"
+  },
+  {
+    "titulo": "Woman in Chains",
+    "artista": "Tears For Fears",
+    "tom": "F"
+  },
+  {
+    "titulo": "Shout",
+    "artista": "Tears For Fears",
+    "tom": "F"
+  },
+  {
+    "titulo": "Mad World",
+    "artista": "Tears For Fears",
+    "tom": "E"
+  },
+  {
+    "titulo": "Advice For the Young at Heart",
+    "artista": "Tears For Fears",
+    "tom": "F"
+  },
+  {
+    "titulo": "Pale Shelter",
+    "artista": "Tears For Fears",
+    "tom": "C"
+  },
+  {
+    "titulo": "Break It Down Again",
+    "artista": "Tears For Fears",
+    "tom": "C"
+  },
+  {
+    "titulo": "Until I Drown",
+    "artista": "Tears For Fears",
+    "tom": "Fm"
+  },
+  {
+    "titulo": "Sowing the seeds of Love",
+    "artista": "Tears For Fears",
+    "tom": "Gm"
+  },
+  {
+    "titulo": "Against All Odds",
+    "artista": "Phil Collins",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Another day in paradise",
+    "artista": "Phil Collins",
+    "tom": "A"
+  },
+  {
+    "titulo": "You'll Be In My Heart",
+    "artista": "Phil Collins",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "In The Air Tonight",
+    "artista": "Phil Collins",
+    "tom": "A"
+  },
+  {
+    "titulo": "Easy Lover",
+    "artista": "Phil Collins",
+    "tom": "Fm"
+  },
+  {
+    "titulo": "Take a Look At Me Now",
+    "artista": "Phil Collins",
+    "tom": "C"
+  },
+  {
+    "titulo": "Do you remember",
+    "artista": "Phil Collins",
+    "tom": "F"
+  },
+  {
+    "titulo": "One More Night",
+    "artista": "Phil Collins",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "I Wish It Would Rain Down",
+    "artista": "Phil Collins",
+    "tom": "G"
+  },
+  {
+    "titulo": "Youll Be In My Heart",
+    "artista": "Phil Collins",
+    "tom": "Db"
+  },
+  {
+    "titulo": "YourSong",
+    "artista": "Elton John",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "Rocket Man",
+    "artista": "Elton John",
+    "tom": "Gm"
+  },
+  {
+    "titulo": "Skyline Pigeon",
+    "artista": "Elton John",
+    "tom": "Eb"
+  },
+  {
+    "titulo": "I'm Still Standing",
+    "artista": "Elton John",
+    "tom": "Db"
+  },
+  {
+    "titulo": "Nikita",
+    "artista": "Elton John",
+    "tom": "G"
+  },
+  {
+    "titulo": "I Guess That's Why They Call It The Blues",
+    "artista": "Elton John",
+    "tom": "C"
+  },
+  {
+    "titulo": "Can You Feel The Love Tonight",
+    "artista": "Elton John",
+    "tom": "Bb"
+  },
+  {
+    "titulo": "Sacrifice",
+    "artista": "Elton John",
+    "tom": "C"
+  },
+  {
+    "titulo": "Goodbye yellow brick road",
+    "artista": "Elton John",
+    "tom": "F"
+  },
+  {
+    "titulo": "Daniel",
+    "artista": "Elton John",
+    "tom": "C"
+  },
+  {
+    "titulo": "Every Breath YouTake",
+    "artista": "The Police",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "Roxanne",
+    "artista": "The Police",
+    "tom": "Gm"
+  },
+  {
+    "titulo": "Message In a Bottle",
+    "artista": "The Police",
+    "tom": "C#m"
+  },
+  {
+    "titulo": "Every little thing she does is magic",
+    "artista": "The Police",
+    "tom": "D"
+  },
+  {
+    "titulo": "Walking On The Moon",
+    "artista": "The Police",
+    "tom": "Ab"
+  },
+  {
+    "titulo": "So Lonely",
+    "artista": "The Police",
+    "tom": "C"
+  },
+  {
+    "titulo": "King Of Pain",
+    "artista": "The Police",
+    "tom": "Bm"
+  },
+  {
+    "titulo": "Can't Stand Losing You",
+    "artista": "The Police",
+    "tom": "F"
+  },
+  {
+    "titulo": "Wrapped Around Your Finger",
+    "artista": "The Police",
+    "tom": "Am"
+  },
+  {
+    "titulo": "Synchronicity Ii",
+    "artista": "The Police",
+    "tom": "Ab"
+  }
+]
