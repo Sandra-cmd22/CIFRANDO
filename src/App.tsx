@@ -9,6 +9,9 @@ const Search = lazy(() =>
 const Chord = lazy(() =>
   import('./pages/Chord').then((m) => ({ default: m.Chord })),
 )
+const Artist = lazy(() =>
+  import('./pages/Artist').then((m) => ({ default: m.Artist })),
+)
 
 function PageLoader() {
   return (
@@ -25,6 +28,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="busca" element={<Search />} />
+          <Route path="artista/:artist" element={<Artist />} />
           <Route path="cifra/:artist/:title" element={<Chord />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

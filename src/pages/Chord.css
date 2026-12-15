@@ -5,7 +5,15 @@
   max-width: 100%;
   min-width: 0;
   margin: 0 auto;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.layout-root--chord .app-shell {
+  overflow-x: visible;
+}
+
+.layout-root--chord .page {
+  overflow-x: visible;
 }
 
 .chord__main {
@@ -322,11 +330,18 @@
 }
 
 .chord__meta .chord__artist {
+  display: inline-block;
   margin: 0 0 0.2rem;
   font-family: var(--font-circular);
   font-size: 0.72rem;
   font-weight: 500;
   color: #9ca3af;
+  text-decoration: none;
+}
+
+.chord__meta .chord__artist:hover {
+  color: #d1d5db;
+  text-decoration: underline;
 }
 
 .chord__meta h1 {
@@ -496,21 +511,41 @@
 }
 
 .chord__section--tab {
+  margin-bottom: 1rem;
+}
+
+.chord__line--tab {
   position: sticky;
   top: 0;
   z-index: 7;
-  margin-bottom: 1rem;
-  padding: 0.35rem 0 0.45rem;
+  margin-bottom: 0.85rem;
+  padding: 0.25rem 0 0.55rem;
   background: var(--bg);
 }
 
-.layout-root--desktop .chord__main .chord__section--tab {
+.layout-root--desktop .chord__main .chord__line--tab {
   background: #0c0c0c;
-  box-shadow: 0 14px 0 #0c0c0c;
+}
+
+/* Riff/tab seguido de cifra: sem colar por cima dos acordes ao rolar pouco */
+.chord__line--tab + .chord__line {
+  margin-top: 0.15rem;
+}
+
+.chord__line--tab--inline {
+  position: relative;
+  top: auto;
+  z-index: auto;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.35rem;
+}
+
+.layout-root--desktop .chord__main .chord__line--tab--inline {
+  background: transparent;
 }
 
 .chord__tab {
-  margin: 0 0 0.35rem;
+  margin: 0;
   padding: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Courier New', monospace;
   font-size: 0.76em;
@@ -525,9 +560,6 @@
   max-width: 100%;
 }
 
-.chord__line--tab {
-  margin-bottom: 0.2rem;
-}
 
 .chord__lyrics,
 .chord__lyrics--aligned {
@@ -674,7 +706,6 @@
 .layout-root--mobile .chord__stage {
   max-width: 100%;
   min-width: 0;
-  overflow-x: hidden;
 }
 
 .layout-root--mobile .chord__line:not(.chord__line--tab) {

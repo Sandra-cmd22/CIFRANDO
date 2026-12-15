@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronUp, Heart } from 'lucide-react'
-import { parseSongParams } from '../lib/routes'
+import { artistPath, parseSongParams } from '../lib/routes'
 import { pushRecent } from '../lib/recent'
 import { isSaved, toggleSaved } from '../lib/saved'
 import { getCachedChart, loadBancoChart } from '../services/chords'
@@ -171,7 +171,9 @@ export function Chord() {
         </div>
       </header>
       <div className="chord__meta">
-        <p className="chord__artist">{song.artist}</p>
+        <Link to={artistPath(song.artist)} className="chord__artist">
+          {song.artist}
+        </Link>
         <h1>{song.title}</h1>
       </div>
 
@@ -238,10 +240,16 @@ export function Chord() {
                 >
                   [{sectionTitle(section.label)}]
                 </span>
-                {section.lines.map((line, i) => (
+                {section.lines.map((line, i) => {
+                  const next = section.lines[i + 1]
+                  const tabBeforeLyrics = line.kind === 'tab' && next?.kind !== 'tab'
+                  const tabClass = tabBeforeLyrics
+                    ? 'chord__line chord__line--tab chord__line--tab--inline'
+                    : 'chord__line chord__line--tab'
+                  return (
                   <div
                     key={`${section.label}-${i}`}
-                    className={line.kind === 'tab' ? 'chord__line chord__line--tab' : 'chord__line'}
+                    className={line.kind === 'tab' ? tabClass : 'chord__line'}
                   >
                     {line.kind === 'tab' ? (
                       <pre className="chord__tab">{line.lyrics}</pre>
@@ -264,7 +272,7 @@ export function Chord() {
                       </div>
                     )}
                   </div>
-                ))}
+                )})}
               </section>
             )})}
 

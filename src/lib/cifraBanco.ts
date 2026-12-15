@@ -83,3 +83,22 @@ export const LANCAMENTOS_BANCO: SongRef[] = CIFRA_INDEX.slice(10, 20).map((item)
   artist: item.artista,
   title: item.titulo,
 }))
+
+export function listCifrasByArtist(artist: string): SearchHit[] {
+  const a = norm(artist)
+  return CIFRA_INDEX.filter((item) => norm(item.artista) === a).map((item) => ({
+    id: `banco-${norm(item.artista)}-${norm(item.titulo)}`,
+    artist: item.artista,
+    title: item.titulo,
+    source: 'banco' as const,
+  }))
+}
+
+export function countArtistsInBanco(): Map<string, number> {
+  const counts = new Map<string, number>()
+  for (const item of CIFRA_INDEX) {
+    const key = item.artista
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+  return counts
+}

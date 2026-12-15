@@ -2,7 +2,7 @@ import { Music } from 'lucide-react'
 import { useCover } from '../hooks/useCover'
 import { Link } from 'react-router-dom'
 import type { SongRef } from '../types'
-import { songPath } from '../lib/routes'
+import { artistPath, songPath } from '../lib/routes'
 import './SongCard.css'
 
 const GRADIENTS = [
@@ -56,19 +56,23 @@ function SongRow({
   const cover = useCover(song.artist, song.title)
 
   return (
-    <Link to={songPath(song)} className="song-row">
+    <div className="song-row">
       {rank != null && <span className="song-row__rank">{rank}</span>}
-      <span className="song-row__thumb" style={cover ? undefined : { background: fallback }}>
+      <Link to={songPath(song)} className="song-row__thumb" style={cover ? undefined : { background: fallback }}>
         {cover ? (
           <img src={cover} alt="" />
         ) : (
           <Music size={14} strokeWidth={1.75} aria-hidden />
         )}
-      </span>
+      </Link>
       <span className="song-row__text">
-        <span className="song-row__title">{song.title}</span>
-        <span className="song-row__artist">{song.artist}</span>
+        <Link to={songPath(song)} className="song-row__title">
+          {song.title}
+        </Link>
+        <Link to={artistPath(song.artist)} className="song-row__artist">
+          {song.artist}
+        </Link>
       </span>
-    </Link>
+    </div>
   )
 }

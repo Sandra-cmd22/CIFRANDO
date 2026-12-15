@@ -10,13 +10,9 @@ import {
 } from '../services/search'
 import { getRecent } from '../lib/recent'
 import { getSaved } from '../lib/saved'
-import { songPath } from '../lib/routes'
+import { artistPath, songPath } from '../lib/routes'
 import type { SearchHit } from '../types'
 import './Search.css'
-
-function hitSubtitle(hit: SearchHit) {
-  return `Música · ${hit.artist}`
-}
 
 function thumbHue(seed: string) {
   let n = 0
@@ -30,26 +26,32 @@ function SearchRow({ hit }: { hit: SearchHit }) {
 
   return (
     <li className="search__row">
-      <Link to={songPath(hit)} className="search__hit">
-        <span className="search__thumb" aria-hidden>
-          {cover ? (
-            <img src={cover} alt="" className="search__thumb-img" />
-          ) : (
-            <span
-              className="search__thumb-fallback"
-              style={{
-                background: `linear-gradient(145deg, hsl(${hue} 35% 28%), hsl(${hue} 40% 18%))`,
-              }}
-            >
-              <Music2 size={22} strokeWidth={1.5} color="#e5e5e5" />
-            </span>
-          )}
-        </span>
+      <div className="search__hit">
+        <Link to={songPath(hit)} className="search__hit-song" aria-label={hit.title}>
+          <span className="search__thumb" aria-hidden>
+            {cover ? (
+              <img src={cover} alt="" className="search__thumb-img" />
+            ) : (
+              <span
+                className="search__thumb-fallback"
+                style={{
+                  background: `linear-gradient(145deg, hsl(${hue} 35% 28%), hsl(${hue} 40% 18%))`,
+                }}
+              >
+                <Music2 size={22} strokeWidth={1.5} color="#e5e5e5" />
+              </span>
+            )}
+          </span>
+        </Link>
         <span className="search__hit-text">
-          <strong className="search__hit-title">{hit.title}</strong>
-          <span className="search__hit-sub">{hitSubtitle(hit)}</span>
+          <Link to={songPath(hit)} className="search__hit-title">
+            {hit.title}
+          </Link>
+          <Link to={artistPath(hit.artist)} className="search__hit-artist">
+            {hit.artist}
+          </Link>
         </span>
-      </Link>
+      </div>
     </li>
   )
 }
@@ -60,26 +62,32 @@ function RecentRow({ song }: { song: { artist: string; title: string } }) {
 
   return (
     <li className="search__row">
-      <Link to={songPath(song)} className="search__hit">
-        <span className="search__thumb" aria-hidden>
-          {cover ? (
-            <img src={cover} alt="" className="search__thumb-img" />
-          ) : (
-            <span
-              className="search__thumb-fallback"
-              style={{
-                background: `linear-gradient(145deg, hsl(${hue} 35% 28%), hsl(${hue} 40% 18%))`,
-              }}
-            >
-              <Music2 size={22} strokeWidth={1.5} color="#e5e5e5" />
-            </span>
-          )}
-        </span>
+      <div className="search__hit">
+        <Link to={songPath(song)} className="search__hit-song" aria-label={song.title}>
+          <span className="search__thumb" aria-hidden>
+            {cover ? (
+              <img src={cover} alt="" className="search__thumb-img" />
+            ) : (
+              <span
+                className="search__thumb-fallback"
+                style={{
+                  background: `linear-gradient(145deg, hsl(${hue} 35% 28%), hsl(${hue} 40% 18%))`,
+                }}
+              >
+                <Music2 size={22} strokeWidth={1.5} color="#e5e5e5" />
+              </span>
+            )}
+          </span>
+        </Link>
         <span className="search__hit-text">
-          <strong className="search__hit-title">{song.title}</strong>
-          <span className="search__hit-sub">Música · {song.artist}</span>
+          <Link to={songPath(song)} className="search__hit-title">
+            {song.title}
+          </Link>
+          <Link to={artistPath(song.artist)} className="search__hit-artist">
+            {song.artist}
+          </Link>
         </span>
-      </Link>
+      </div>
     </li>
   )
 }
