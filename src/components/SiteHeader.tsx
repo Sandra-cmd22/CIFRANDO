@@ -24,8 +24,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link to="/" className="site-header__logo">
-          Cifrando
+        <Link to="/" className="site-header__logo" aria-label="Cifrando — início">
+          <img src="/logo.svg" alt="" className="site-header__logo-img" width={284} height={116} />
         </Link>
 
         <form className="site-header__search" role="search" onSubmit={onSubmit}>

@@ -24,14 +24,19 @@
 .site-header__logo {
   grid-column: 1;
   justify-self: start;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
+  display: block;
+  line-height: 0;
 }
 
-.site-header__logo:hover {
-  color: var(--accent);
+.site-header__logo-img {
+  display: block;
+  height: 1.65rem;
+  width: auto;
+  max-width: min(10.5rem, 38vw);
+}
+
+.site-header__logo:hover .site-header__logo-img {
+  opacity: 0.88;
 }
 
 .site-header__search {

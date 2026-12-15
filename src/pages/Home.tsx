@@ -52,7 +52,15 @@ export function Home() {
     <div className="home page">
       <header className="home__header home__header--mobile">
         <div>
-          <p className="home__eyebrow">Cifrando</p>
+          <Link to="/" className="home__brand" aria-label="Cifrando — início">
+            <img
+              src="/logo.svg"
+              alt=""
+              className="home__logo"
+              width={284}
+              height={116}
+            />
+          </Link>
           <h1 className="home__title">Cifras para tocar</h1>
         </div>
         <Link to="/busca" className="home__search-btn" aria-label="Buscar">
