@@ -1,16 +1,13 @@
 import {
   getCategoryLabel,
+  isBancoCategoryId,
   listBancoByCategory,
   type BancoCategoryId,
 } from '../lib/cifraCategories'
 import { searchCifraBanco } from '../lib/cifraBanco'
 import type { SearchHit } from '../types'
 
-const CAT_IDS = new Set(['pop', 'rock', 'alternativo', 'classicos'])
-
-export function isBancoCategoryId(id: string): id is BancoCategoryId {
-  return CAT_IDS.has(id)
-}
+export { isBancoCategoryId }
 
 /** Busca apenas no banco local (cifras_banco.json). */
 export async function searchAll(query: string): Promise<SearchHit[]> {

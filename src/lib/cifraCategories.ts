@@ -1,75 +1,61 @@
+import artistCategories from '../data/artist_categories.json'
 import { loadCifraBanco, type CifraBancoItem } from './cifraBanco'
 import type { SearchHit } from '../types'
 
-export type BancoCategoryId = 'pop' | 'rock' | 'alternativo' | 'classicos'
+export type BancoCategoryId =
+  | 'pop'
+  | 'rock'
+  | 'alternativo'
+  | 'classicos'
+  | 'metal'
+  | 'mpb'
+  | 'samba'
+  | 'pagode'
+  | 'forro'
+  | 'sertanejo'
+  | 'axe'
+  | 'gospel'
 
 export interface BancoCategory {
   id: BancoCategoryId
   label: string
 }
 
-/** Artistas do cifras_banco.json → categoria principal */
-const ARTIST_TO_CATEGORY: Record<string, BancoCategoryId> = {
-  '3 Doors Down': 'rock',
-  Adele: 'pop',
-  'Alanis Morissette': 'alternativo',
-  'Avril Lavigne': 'pop',
-  'Billie Eilish': 'pop',
-  'Bon Jovi': 'rock',
-  'Bruno Mars': 'pop',
-  'Bryan Adams': 'rock',
-  'Chappell Roan': 'pop',
-  Coldplay: 'rock',
-  Creed: 'rock',
-  'Dua Lipa': 'pop',
-  'Ed Sheeran': 'pop',
-  'Elton John': 'classicos',
-  Evanescence: 'rock',
-  'Foo Fighters': 'rock',
-  'Goo Goo Dolls': 'rock',
-  'Harry Styles': 'pop',
-  Hoobastank: 'rock',
-  Incubus: 'rock',
-  'Justin Bieber': 'pop',
-  'Katy Perry': 'pop',
-  Keane: 'rock',
-  'Lana Del Rey': 'alternativo',
-  Lifehouse: 'rock',
-  'Linkin Park': 'rock',
-  Lorde: 'alternativo',
-  MILEY: 'pop',
-  Nickelback: 'rock',
-  Oasis: 'rock',
-  'Olivia Rodrigo': 'pop',
-  Paramore: 'rock',
-  'Phil Collins': 'classicos',
-  Queen: 'rock',
-  'R.E.M.': 'alternativo',
-  Radiohead: 'alternativo',
-  'Red Hot Chili Peppers': 'rock',
-  'Remi Wolf': 'pop',
-  Roxette: 'pop',
-  'Sabrina Carpenter': 'pop',
-  'Shawn Mendes': 'pop',
-  'Taylor Swift': 'pop',
-  'Tears For Fears': 'alternativo',
-  'The Calling': 'rock',
-  'The Cranberries': 'alternativo',
-  'The Fray': 'rock',
-  'The Police': 'rock',
-  U2: 'rock',
-  'a-ha': 'classicos',
+/** Overrides manuais (prioridade sobre artist_categories.json). */
+const ARTIST_OVERRIDES: Partial<Record<string, BancoCategoryId>> = {
+  'Linkin Park': 'metal',
+  Beyoncé: 'pop',
+  Anitta: 'pop',
 }
+
+const ARTIST_TO_CATEGORY = artistCategories as Record<string, BancoCategoryId>
 
 export const BANCO_CATEGORIES: BancoCategory[] = [
   { id: 'pop', label: 'Pop' },
   { id: 'rock', label: 'Rock' },
+  { id: 'sertanejo', label: 'Sertanejo' },
+  { id: 'forro', label: 'Forró' },
+  { id: 'pagode', label: 'Pagode' },
+  { id: 'samba', label: 'Samba' },
+  { id: 'mpb', label: 'MPB' },
+  { id: 'axe', label: 'Axé' },
+  { id: 'metal', label: 'Metal' },
   { id: 'alternativo', label: 'Alternativo' },
+  { id: 'gospel', label: 'Gospel' },
   { id: 'classicos', label: 'Clássicos' },
 ]
 
+const CATEGORY_ID_SET = new Set<string>(BANCO_CATEGORIES.map((c) => c.id))
+
+export function isBancoCategoryId(id: string): id is BancoCategoryId {
+  return CATEGORY_ID_SET.has(id)
+}
+
 export function categoryForItem(item: CifraBancoItem): BancoCategoryId {
-  return ARTIST_TO_CATEGORY[item.artista] ?? 'rock'
+  const mapped =
+    ARTIST_OVERRIDES[item.artista] ?? ARTIST_TO_CATEGORY[item.artista] ?? ('rock' as const)
+  if (CATEGORY_ID_SET.has(mapped)) return mapped as BancoCategoryId
+  return 'rock'
 }
 
 function toHit(item: CifraBancoItem): SearchHit {
@@ -88,12 +74,9 @@ export async function listBancoByCategory(catId: BancoCategoryId): Promise<Searc
 
 export async function categoriesWithCounts(): Promise<(BancoCategory & { count: number })[]> {
   const banco = await loadCifraBanco()
-  const counts: Record<BancoCategoryId, number> = {
-    pop: 0,
-    rock: 0,
-    alternativo: 0,
-    classicos: 0,
-  }
+  const counts = Object.fromEntries(
+    BANCO_CATEGORIES.map((c) => [c.id, 0]),
+  ) as Record<BancoCategoryId, number>
   for (const item of banco) {
     counts[categoryForItem(item)] += 1
   }

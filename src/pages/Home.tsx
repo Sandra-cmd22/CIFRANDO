@@ -1,6 +1,20 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Disc3, Guitar, Headphones, Music2, Piano, Search } from 'lucide-react'
+import {
+  Church,
+  Disc3,
+  Drum,
+  Guitar,
+  Headphones,
+  Mic2,
+  Music2,
+  Piano,
+  Search,
+  Sparkles,
+  Sun,
+  TreePalm,
+  Zap,
+} from 'lucide-react'
 import { SongCard } from '../components/SongCard'
 import { getMostAccessed } from '../lib/accessStats'
 import { categoriesWithCounts, type BancoCategoryId } from '../lib/cifraCategories'
@@ -12,7 +26,15 @@ import './Home.css'
 const CATEGORY_ICONS: Record<BancoCategoryId, typeof Guitar> = {
   pop: Disc3,
   rock: Guitar,
+  sertanejo: TreePalm,
+  forro: Drum,
+  pagode: Sparkles,
+  samba: Sun,
+  mpb: Mic2,
+  axe: Music2,
+  metal: Zap,
   alternativo: Headphones,
+  gospel: Church,
   classicos: Piano,
 }
 
